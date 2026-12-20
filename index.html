@@ -756,6 +756,7 @@ input:-webkit-autofill:focus {
 
 /* ========== MOBILE PWA OVERFLOW & PROPORTIONAL FONT GUARD ========== */
 html,body{max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.tab-pane,.section-content{max-width:100%;min-width:0;overflow-x:hidden}
 #app,.main,.main-content,.admin-card,.admin-sec,.card,.stat,.stat-card,.filter-card{max-width:100%;min-width:0}
 img,canvas{max-width:100%}
 .table-wrap,.laporan-table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -793,6 +794,37 @@ img,canvas{max-width:100%}
   .app-header h1,.app-header .hdr-brand h1{font-size:.86rem!important}
   .nav-item{font-size:.6rem!important}
 }
+
+/* ========== RESPONSIVE FILTER GRIDS (HOME & SEKOLAH) ========== */
+.dk-filter-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr) auto;gap:.5rem;align-items:end;width:100%}
+.dk-filter-grid .form-group,.ds-filter-grid .form-group{margin:0;min-width:0}
+.dk-filter-grid .form-select,.ds-filter-grid .form-select{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+.ds-filter-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr) minmax(0,1fr) auto;grid-template-areas:"tahun awal akhir btn";gap:.5rem;align-items:end;width:100%}
+.ds-f-tahun{grid-area:tahun}
+.ds-f-awal{grid-area:awal}
+.ds-f-akhir{grid-area:akhir}
+.ds-f-btn{grid-area:btn;min-width:52px}
+@media(max-width:599px){
+  .ds-filter-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"tahun btn" "awal akhir";gap:.55rem}
+  .ds-f-btn{width:100%;min-height:42px;justify-content:center}
+  .dk-filter-grid{grid-template-columns:minmax(0,1fr) minmax(0,.78fr) auto;gap:.45rem}
+  .dk-filter-grid .form-select,.ds-filter-grid .form-select{font-size:.86rem;padding:.55rem .55rem}
+}
+
+/* ========== TENTANG APLIKASI MODAL ========== */
+.about-overlay{position:fixed;inset:0;z-index:10030;background:rgba(15,23,42,.52);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;animation:fadeIn .18s ease}
+.about-box{width:100%;max-width:440px;max-height:88vh;overflow-y:auto;background:#fff;border-radius:18px;box-shadow:0 24px 60px rgba(15,23,42,.28);border:1px solid #e2e8f0;overflow-x:hidden}
+.about-hdr{background:linear-gradient(135deg,#14532d,#166534);color:#fff;padding:16px 18px;display:flex;align-items:center;gap:12px;border-bottom:3px solid #eab308}
+.about-hdr img{width:42px;height:42px;border-radius:10px;background:#fff;padding:2px;object-fit:contain;flex-shrink:0}
+.about-hdr h3{margin:0;font-size:1rem;font-weight:800;line-height:1.25}
+.about-hdr p{margin:2px 0 0;font-size:.73rem;opacity:.88;line-height:1.3}
+.about-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:9px}
+.about-item{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px}
+.about-item strong{display:block;font-size:.82rem;color:#14532d;margin-bottom:3px}
+.about-item p{margin:0;font-size:.76rem;color:#475569;line-height:1.45}
+.about-close{width:100%;margin-top:4px;padding:10px 14px;border:none;border-radius:10px;background:#166534;color:#fff;font-weight:700;font-size:.86rem;cursor:pointer}
+.about-close:hover{background:#14532d}
+.login-links-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:2px}
 </style>
 </head>
 <body>
@@ -808,7 +840,37 @@ img,canvas{max-width:100%}
 /* ====================================================================
  *                              CONFIG
  * ==================================================================== */
-const APP_VER = 'v2.7';
+const APP_VER = 'v2.10';
+
+function openAboutModalKaih() {
+  const old = document.getElementById('sdgAboutOverlay');
+  if (old) old.remove();
+  const ov = document.createElement('div');
+  ov.id = 'sdgAboutOverlay';
+  ov.className = 'about-overlay';
+  ov.innerHTML = `
+    <div class="about-box" role="dialog" aria-modal="true" aria-label="Tentang Aplikasi">
+      <div class="about-hdr">
+        <img src="./logo-sekolah.png" alt="Logo SDN 1 Godegan" />
+        <div style="min-width:0">
+          <h3>7KAIH</h3>
+          <p>7 Kebiasaan Anak Hebat</p>
+        </div>
+      </div>
+      <div class="about-body">
+        <div class="about-item">
+          <strong>Tentang Aplikasi</strong>
+          <p>Aplikasi jurnal dan pemantauan pembiasaan karakter harian siswa mengacu pada gerakan 7 Kebiasaan Anak Indonesia Hebat (Bangun Pagi, Beribadah, Berolahraga, Makan Sehat & Bergizi, Gemar Belajar, Bermasyarakat, dan Tidur Cepat). Dilengkapi beranda statistik kelas, rekap capaian sekolah otomatis, indikator Sudah Terbiasa, dan cetak laporan A4 resmi sekolah.</p>
+        </div>
+        <div style="text-align:center;font-size:.73rem;color:#64748b;font-weight:600;padding-top:2px">SD Negeri 1 Godegan · Srandakan, Bantul · Versi ${APP_VER}</div>
+        <button type="button" class="about-close" id="btnCloseAboutModal">Tutup</button>
+      </div>
+    </div>`;
+  ov.addEventListener('click', (e) => { if (e.target === ov) ov.remove(); });
+  ov.querySelector('#btnCloseAboutModal').addEventListener('click', () => ov.remove());
+  document.body.appendChild(ov);
+}
+
 const CFG = Object.freeze({
   API: 'https://script.google.com/macros/s/AKfycbzOsHTfGQlozVMr6X5nEfFlqYJqZhdevocMqdKKMp71QnK-sBLQb_fHM3YSgVqAytJyVA/exec',
   LS_TOKEN: 'k7_token', LS_VER: 'k7_ver', LS_DATA_VER: 'k7_dver', LS_BOOT: 'k7_boot',
@@ -2238,6 +2300,10 @@ class App {
               <span class="material-symbols-outlined" style="font-size:15px">admin_panel_settings</span>
               <span>Akses Admin</span>
             </button>
+            <button type="button" id="btnOpenAboutKaih" style="font-size:.78rem;font-weight:700;color:#64748b;display:inline-flex;align-items:center;gap:.35rem;background:transparent;border:none;cursor:pointer;padding:.35rem .6rem;border-radius:8px" onmouseover="this.style.color='#166534';this.style.background='#F0FDF4'" onmouseout="this.style.color='#64748b';this.style.background='transparent'">
+              <span class="material-symbols-outlined" style="font-size:15px">info</span>
+              <span>Tentang Aplikasi</span>
+            </button>
           </div>
           <div style="text-align:center;font-size:.72rem;color:#94a3b8;font-weight:600;letter-spacing:.02em;margin-top:-2px">7KAIH ${APP_VER} · SDN 1 Godegan</div>
         </section>
@@ -2246,6 +2312,7 @@ class App {
     inp.addEventListener('focus', () => setTimeout(() => inp.scrollIntoView({ block: 'center', behavior: 'smooth' }), 300));
     inp.addEventListener('input', () => { inp.value = inp.value.replace(/[^0-9]/g, '').slice(0, 20); });
     $('#btnLogin').onclick = () => this.handleLogin();
+    const aboutBtn = $('#btnOpenAboutKaih'); if (aboutBtn) aboutBtn.onclick = () => openAboutModalKaih();
     const admLoginBtn = $('#btnOpenAdminLogin');
     if (admLoginBtn) admLoginBtn.onclick = () => this.showAdminModal();
     inp.addEventListener('keypress', e => { if (e.key === 'Enter') this.handleLogin(); });
@@ -3005,12 +3072,12 @@ class DashKelasTab extends BaseTab {
     this.el.innerHTML = `
       <h2 class="section-title"><span class="material-symbols-outlined">bar_chart</span> Dashboard — ${esc(profile.kelas)}</h2>
       <div class="card" style="padding:.85rem">
-        <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:.5rem;align-items:end">
-          <div class="form-group" style="margin:0">
+        <div class="dk-filter-grid">
+          <div class="form-group" style="margin:0;min-width:0">
             <label>Bulan</label>
             <select id="dkBulan" class="form-select">${BULAN.map((b, i) => `<option value="${i}"${i === this.selBulan ? ' selected' : ''}>${esc(b)}</option>`).join('')}</select>
           </div>
-          <div class="form-group" style="margin:0">
+          <div class="form-group" style="margin:0;min-width:0">
             <label>Pekan</label>
             <select id="dkMinggu" class="form-select">
               <option value="Semua">Semua</option>
@@ -3165,20 +3232,20 @@ class DashSekolahTab extends BaseTab {
     this.el.innerHTML = `
       <h2 class="section-title"><span class="material-symbols-outlined">domain</span> Dashboard Sekolah</h2>
       <div class="card" style="padding:.85rem">
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:.5rem;align-items:end">
-          <div class="form-group" style="margin:0">
+        <div class="ds-filter-grid">
+          <div class="form-group ds-f-tahun">
             <label>Tahun</label>
             <select id="dsTahun" class="form-select">${[todayY()-1, todayY(), todayY()+1].map(y => `<option value="${y}"${y === todayY() ? ' selected' : ''}>${y}</option>`).join('')}</select>
           </div>
-          <div class="form-group" style="margin:0">
+          <div class="form-group ds-f-awal">
             <label>Bln Awal</label>
             <select id="dsBulanAwal" class="form-select">${BULAN.map(b => `<option${b === defaultBulan ? ' selected' : ''}>${esc(b)}</option>`).join('')}</select>
           </div>
-          <div class="form-group" style="margin:0">
+          <div class="form-group ds-f-akhir">
             <label>Bln Akhir</label>
             <select id="dsBulanAkhir" class="form-select">${BULAN.map(b => `<option${b === defaultBulan ? ' selected' : ''}>${esc(b)}</option>`).join('')}</select>
           </div>
-          <button id="btnLoadDs" class="btn btn-primary" style="min-width:52px;padding:.6rem"><span class="material-symbols-outlined">search</span></button>
+          <button id="btnLoadDs" class="btn btn-primary ds-f-btn" style="padding:.6rem"><span class="material-symbols-outlined">search</span></button>
         </div>
       </div>
       <div id="dsResult"></div>`;
