@@ -848,6 +848,40 @@ img,canvas{max-width:100%}
     overflow:hidden!important;
   }
 }
+
+/* ========== MOBILE UI POLISH & SAFE-AREA GUARD (v2.18) ========== */
+.missing-items > *{flex-shrink:0}
+.admin-card{padding-bottom:calc(4.4rem + env(safe-area-inset-bottom))!important}
+@media(max-width:480px){
+  .card,.admin-sec{padding:.95rem!important;margin-bottom:.8rem}
+  .stats-grid{gap:.6rem!important;margin-bottom:.85rem!important}
+  .stat{padding:.85rem .65rem!important}
+  .section-title{font-size:1.02rem!important;margin-bottom:.7rem!important}
+  .admin-sec h4{font-size:.82rem!important;margin-bottom:.6rem!important}
+  .admin-btn-row,.kat-toolbar{display:flex;flex-wrap:wrap;gap:.5rem}
+  .admin-btn-row > button{flex:1 1 auto;min-height:42px}
+  .btn,.btn-modern,.btn-primary,.btn-ghost{min-height:42px}
+  .form-select,.admin-input{min-height:42px;font-size:.86rem}
+}
+
+/* ========== CUSTOM SELECT PICKER (7KAIH v2.19 — ZERO NATIVE ANDROID POPUP) ========== */
+.ks-trigger{display:flex;align-items:center;justify-content:space-between;gap:.45rem;width:100%;min-width:0;min-height:42px;padding:.55rem .7rem;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a;font-size:.86rem;font-weight:600;cursor:pointer;text-align:left;box-sizing:border-box;transition:border-color .15s,box-shadow .15s}
+.ks-trigger:hover,.ks-trigger:focus{border-color:#166534;box-shadow:0 0 0 3px rgba(22,101,52,.12);outline:none}
+.ks-trigger .ks-lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.ks-trigger .material-symbols-outlined{font-size:18px;color:#166534;flex-shrink:0}
+.ks-bd{position:fixed;inset:0;z-index:10040;background:rgba(15,23,42,.5);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;padding:0}
+@media(min-width:600px){.ks-bd{align-items:center;padding:16px}}
+.ks-sheet{width:100%;max-width:420px;max-height:76vh;background:#fff;border-radius:18px 18px 0 0;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 -12px 40px rgba(15,23,42,.22)}
+@media(min-width:600px){.ks-sheet{border-radius:18px;box-shadow:0 24px 60px rgba(15,23,42,.28)}}
+.ks-hdr{background:linear-gradient(135deg,#14532d,#166534);color:#fff;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #eab308}
+.ks-hdr strong{font-size:.92rem}
+.ks-close{background:rgba(255,255,255,.16);border:none;color:#fff;width:30px;height:30px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ks-opts{overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:4px;-webkit-overflow-scrolling:touch}
+.ks-opt{flex:none;width:100%;padding:11px 12px;border:1px solid transparent;border-radius:10px;background:#fff;color:#0f172a;font-size:.88rem;font-weight:600;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ks-opt:hover{background:#f0fdf4}
+.ks-opt.sel{background:#dcfce7;color:#14532d;border-color:#86efac}
+.ks-opt .material-symbols-outlined{font-size:18px;color:#166534}
+.ks-hidden-sel{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important}
 </style>
 </head>
 <body>
@@ -863,7 +897,7 @@ img,canvas{max-width:100%}
 /* ====================================================================
  *                              CONFIG
  * ==================================================================== */
-const APP_VER = 'v2.16';
+const APP_VER = 'v2.19';
 
 function openAboutModalKaih() {
   const old = document.getElementById('sdgAboutOverlay');
@@ -2122,11 +2156,11 @@ class App {
           </div>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:.3rem">
-          <button class="btn-ghost" id="admLogoutBtn" style="padding:.4rem .7rem;font-size:.78rem;border:1px solid #E2E8F0;border-radius:8px;cursor:pointer">Kunci Sesi Admin</button>
+          <button class="btn-ghost" id="admLogoutBtn" style="padding:.4rem .7rem;font-size:.78rem;border:1px solid #E2E8F0;border-radius:8px;cursor:pointer">Logout Admin</button>
           <span style="font-size:.72rem;color:#94a3b8">v${esc((sum && sum.metaVersion) || '-')}</span>
         </div>`;
 
-      card.querySelector('#admLogoutBtn').onclick = () => { this._adminToken = ''; renderLogin(); };
+      card.querySelector('#admLogoutBtn').onclick = () => { this._adminToken = ''; modal.classList.remove('show'); if (typeof toast === 'function') toast('Sesi Admin telah keluar.', 'info'); };
 
       card.querySelector('#admSyncBtn').onclick = async (e) => {
         if (this._adminBusy) return;
@@ -3719,6 +3753,88 @@ window.addEventListener('orientationchange', () => {
 });
 
 })();
+</script>
+<script>
+
+/* ==================== CUSTOM SELECT PICKER (7KAIH v2.19 — Self-Contained) ==================== */
+const KaihSelect = (() => {
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const getLabel = sel => {
+    if (!sel) return 'Pilih...';
+    const o = sel.options[sel.selectedIndex];
+    return o ? o.textContent.trim() : 'Pilih...';
+  };
+  const getTitle = sel => {
+    if (sel.getAttribute('aria-label')) return sel.getAttribute('aria-label');
+    const lbl = sel.closest('.form-group')?.querySelector('label');
+    if (lbl && lbl.textContent.trim()) return lbl.textContent.trim();
+    return 'Pilih Opsi';
+  };
+  const syncBtn = (sel, btn) => {
+    const lbl = btn.querySelector('.ks-lbl');
+    if (lbl) lbl.textContent = getLabel(sel);
+  };
+  const open = (sel, btn) => {
+    const old = document.getElementById('kaihSelOverlay');
+    if (old) old.remove();
+    const bd = document.createElement('div');
+    bd.id = 'kaihSelOverlay';
+    bd.className = 'ks-bd';
+    const opts = Array.from(sel.options).map((o, i) => `
+      <button type="button" class="ks-opt${i === sel.selectedIndex ? ' sel' : ''}" data-idx="${i}">
+        <span>${esc(o.textContent.trim())}</span>
+        ${i === sel.selectedIndex ? '<span class="material-symbols-outlined">check_circle</span>' : ''}
+      </button>`).join('');
+    bd.innerHTML = `
+      <div class="ks-sheet" role="dialog" aria-modal="true">
+        <div class="ks-hdr">
+          <strong>${esc(getTitle(sel))}</strong>
+          <button type="button" class="ks-close" aria-label="Tutup"><span class="material-symbols-outlined" style="font-size:18px">close</span></button>
+        </div>
+        <div class="ks-opts">${opts}</div>
+      </div>`;
+    bd.addEventListener('click', e => { if (e.target === bd) bd.remove(); });
+    bd.querySelector('.ks-close').onclick = () => bd.remove();
+    bd.querySelectorAll('.ks-opt').forEach(b => {
+      b.onclick = () => {
+        const idx = Number(b.dataset.idx);
+        if (sel.selectedIndex !== idx) {
+          sel.selectedIndex = idx;
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        syncBtn(sel, btn);
+        bd.remove();
+      };
+    });
+    document.body.appendChild(bd);
+    const active = bd.querySelector('.ks-opt.sel');
+    if (active) setTimeout(() => active.scrollIntoView({ block: 'center' }), 20);
+  };
+  const enhance = (scope = document) => {
+    if (!scope || !scope.querySelectorAll) return;
+    scope.querySelectorAll('select').forEach(sel => {
+      if (sel.dataset.ksEnh || !sel.parentNode) return;
+      sel.dataset.ksEnh = '1';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ks-trigger';
+      btn.innerHTML = `<span class="ks-lbl">${esc(getLabel(sel))}</span><span class="material-symbols-outlined">expand_more</span>`;
+      btn.onclick = () => open(sel, btn);
+      sel.parentNode.insertBefore(btn, sel.nextSibling);
+      sel.classList.add('ks-hidden-sel');
+      sel.addEventListener('change', () => syncBtn(sel, btn));
+      new MutationObserver(() => syncBtn(sel, btn)).observe(sel, { childList: true, subtree: true });
+    });
+  };
+  const start = () => {
+    enhance(document);
+    if (document.body) new MutationObserver(() => enhance(document)).observe(document.body, { childList: true, subtree: true });
+  };
+  if (document.body) start();
+  else document.addEventListener('DOMContentLoaded', start);
+  return { enhance };
+})();
+
 </script>
 </body>
 </html>
