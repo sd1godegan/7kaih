@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=5,user-scalable=yes,viewport-fit=cover" />
-<meta name="theme-color" content="#4F46E5" />
+<meta name="theme-color" content="#166534" />
 <meta name="description" content="7 Kebiasaan Anak Hebat — SDN 1 Godegan" />
 <meta name="color-scheme" content="light" />
 <meta name="format-detection" content="telephone=no,email=no,address=no" />
 <meta name="google" content="notranslate" />
 <title>7 Kebiasaan — SDN 1 Godegan</title>
 
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234F46E5'/%3E%3Ctext x='50' y='68' font-size='52' font-weight='800' text-anchor='middle' fill='white' font-family='Inter,sans-serif'%3E7K%3C/text%3E%3C/svg%3E" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23166534'/%3E%3Ctext x='50' y='68' font-size='52' font-weight='800' text-anchor='middle' fill='%23f2b84b' font-family='Plus Jakarta Sans,sans-serif'%3E7K%3C/text%3E%3C/svg%3E" />
 <link rel="apple-touch-icon" href="./icons/icon-192.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
 <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png" />
@@ -22,19 +22,25 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" />
+<link rel="preconnect" href="https://script.google.com" crossorigin />
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+<noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" />
+</noscript>
 
 <style>
 /* ====================================================================
  * DESIGN TOKENS
  * ==================================================================== */
 :root{
-  --primary:#4F46E5; --primary-d:#4338CA; --primary-l:#EEF2FF;
+  --primary:#166534; --primary-d:#14532d; --primary-l:#DCFCE7; --accent:#f2b84b;
   --positive:#10B981; --positive-d:#059669; --positive-l:#D1FAE5;
   --negative:#F43F5E; --negative-d:#BE123C; --negative-l:#FFE4E6;
   --warning:#D97706; --warning-l:#FEF3C7;
-  --bg:#F9FAFB; --surface:#FFF; --surface-2:#F3F4F6;
+  --bg:#F8FAFC; --surface:#FFF; --surface-2:#F3F4F6;
   --text:#111827; --muted:#6B7280; --border:#E5E7EB;
   --shadow-s:0 1px 2px rgba(0,0,0,.05);
   --shadow-m:0 4px 6px -1px rgba(0,0,0,.1);
@@ -44,8 +50,8 @@
   --nav-w:0px;
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;height:100dvh;overflow:hidden;background:var(--bg);font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased;position:fixed;inset:0}
-body{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 0%,#E0E7FF 0%,#F3F4F6 38%,#F3F4F6 100%)}
+html,body{height:100%;height:100dvh;overflow:hidden;background:var(--bg);font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased;position:fixed;inset:0}
+body{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 0%,#DCFCE7 0%,#F8FAFC 42%,#F8FAFC 100%)}
 :focus-visible{outline:2px solid var(--primary);outline-offset:2px;border-radius:4px}
 ::-webkit-scrollbar{width:8px;height:8px}
 ::-webkit-scrollbar-thumb{background:#CBD5E1;border-radius:10px}
@@ -67,13 +73,13 @@ input,select,textarea{font-family:inherit;font-size:16px}
 
 /* ========== LOGIN ========== */
 .login-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:1.5rem;gap:.85rem;background:var(--surface);overflow-y:auto;text-align:center}
-.logo-box{width:min(140px,40vw);aspect-ratio:1;max-width:160px;background:linear-gradient(135deg,var(--primary),#818CF8);border-radius:24px;display:flex;justify-content:center;align-items:center;color:#fff;box-shadow:0 10px 25px -5px rgba(79,70,229,.35);flex-shrink:0}
+.logo-box{width:min(140px,40vw);aspect-ratio:1;max-width:160px;background:linear-gradient(135deg,#166534,#15803d);border-radius:24px;display:flex;justify-content:center;align-items:center;color:#fff;box-shadow:0 10px 25px -5px rgba(22,101,52,.28);flex-shrink:0}
 .logo-box .material-symbols-outlined{font-size:clamp(48px,15vw,72px);opacity:.3}
 .login-title{font-size:clamp(1.1rem,4vw,1.35rem);font-weight:800}
 .login-sub{font-size:clamp(.8rem,3vw,.95rem);color:var(--muted);margin-bottom:.4rem;line-height:1.35}
 .input-pin{width:100%;max-width:340px;padding:.9rem 1rem;border:2px solid var(--border);border-radius:var(--r-s);font-size:16px;background:var(--bg);transition:var(--t);outline:none;text-align:center;font-weight:600;letter-spacing:.15em;-webkit-text-security:disc;text-security:disc}
 .input-pin:focus{border-color:var(--primary);background:var(--surface);box-shadow:0 0 0 4px var(--primary-l)}
-.login-info{margin-top:.8rem;padding:1rem;background:var(--primary-l);border:1px dashed #A5B4FC;border-radius:var(--r-s);text-align:left;width:100%;max-width:340px}
+.login-info{margin-top:.8rem;padding:1rem;background:var(--primary-l);border:1px dashed #86EFAC;border-radius:var(--r-s);text-align:left;width:100%;max-width:340px}
 .login-info h3{font-size:.8rem;color:var(--primary-d);margin-bottom:.3rem;display:flex;align-items:center;gap:.3rem}
 .login-info p{font-size:.75rem;color:var(--muted);line-height:1.5}
 
@@ -131,7 +137,7 @@ input,select,textarea{font-family:inherit;font-size:16px}
 .app-header .hdr-brand .material-symbols-outlined{font-size:24px;color:var(--primary)}
 .app-header .hdr-brand h1{font-size:.98rem;font-weight:800;color:var(--primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hdr-kelas-badge{display:inline-flex;align-items:center;gap:.3rem;padding:.3rem .6rem;background:var(--primary-l);color:var(--primary-d);border-radius:8px;font-size:.72rem;font-weight:800;cursor:pointer;transition:var(--t);flex-shrink:0;border:1px solid transparent;min-height:32px}
-.hdr-kelas-badge:hover{background:#DDD6FE;border-color:var(--primary)}
+.hdr-kelas-badge:hover{background:#BBF7D0;border-color:var(--primary)}
 .hdr-kelas-badge .material-symbols-outlined{font-size:14px}
 .hdr-actions{display:flex;gap:.1rem;align-items:center;flex-shrink:0}
 .btn-icon{color:var(--muted);padding:.45rem;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;transition:var(--t);min-width:38px;min-height:38px}
@@ -141,7 +147,7 @@ input,select,textarea{font-family:inherit;font-size:16px}
 
 /* ========== MAIN + NAV ========== */
 .main{flex:1;overflow-y:auto;padding:.9rem;padding-bottom:calc(88px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
-.tab-pane{display:none;animation:fadeIn .25s ease-out}
+.tab-pane{display:none;animation:none}
 .tab-pane.active{display:block}
 .bottom-nav{background:var(--surface);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:.45rem 0;padding-bottom:calc(.45rem + env(safe-area-inset-bottom));flex-shrink:0;z-index:10;box-shadow:0 -4px 6px -1px rgba(0,0,0,.03)}
 .nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;color:var(--muted);font-size:.66rem;font-weight:600;transition:var(--t);padding:.25rem .5rem;min-width:54px;min-height:46px;text-align:center}
@@ -266,7 +272,7 @@ input,select,textarea{font-family:inherit;font-size:16px}
   transition:var(--t);
   min-height:30px;
 }
-.missing-copy:hover{background:var(--primary-l);color:var(--primary-d);border-color:#C7D2FE}
+.missing-copy:hover{background:var(--primary-l);color:var(--primary-d);border-color:#86EFAC}
 .missing-copy:active{transform:scale(.97)}
 .missing-copy .material-symbols-outlined{font-size:14px}
 .missing-items{
@@ -346,7 +352,7 @@ tr.row-highlight .input-cell{
 .stat.pos .num{color:var(--positive)}
 .stat.neg .num{color:var(--negative)}
 
-.info-bar{background:var(--primary-l);border:1px solid #C7D2FE;border-radius:10px;padding:.6rem .85rem;margin-bottom:.75rem;font-size:.75rem;color:var(--primary-d);font-weight:600;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;line-height:1.4}
+.info-bar{background:var(--primary-l);border:1px solid #86EFAC;border-radius:10px;padding:.6rem .85rem;margin-bottom:.75rem;font-size:.75rem;color:var(--primary-d);font-weight:600;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;line-height:1.4}
 .info-bar .material-symbols-outlined{font-size:15px;flex-shrink:0}
 
 /* ========== TABLES ========== */
@@ -380,7 +386,7 @@ details.legend[open] > summary::after{transform:rotate(180deg)}
 details.legend > summary .material-symbols-outlined{font-size:16px}
 details.legend[open] .legend-body{padding:0 .85rem .75rem}
 .legend-body table{width:100%;border-collapse:collapse;font-size:.72rem;min-width:480px}
-.legend-body th{text-align:left;padding:4px 5px;color:var(--primary-d);border-bottom:1px solid #C7D2FE}
+.legend-body th{text-align:left;padding:4px 5px;color:var(--primary-d);border-bottom:1px solid #86EFAC}
 .legend-body td{padding:4px 5px;border:none;text-align:left;color:var(--muted)}
 .legend-body td:first-child{font-weight:600;color:var(--text)}
 
@@ -408,7 +414,7 @@ details.collapse .collapse-body{padding:0 1rem 1rem}
 .preset-btn .material-symbols-outlined{font-size:16px}
 .preset-btn:hover{border-color:var(--primary);color:var(--primary-d)}
 .preset-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
-.preset-info{font-size:.72rem;color:var(--primary-d);background:var(--primary-l);border:1px solid #C7D2FE;border-radius:8px;padding:.5rem .75rem;font-weight:600;margin-bottom:.7rem;display:flex;align-items:center;gap:.4rem}
+.preset-info{font-size:.72rem;color:var(--primary-d);background:var(--primary-l);border:1px solid #86EFAC;border-radius:8px;padding:.5rem .75rem;font-weight:600;margin-bottom:.7rem;display:flex;align-items:center;gap:.4rem}
 .preset-info .material-symbols-outlined{font-size:14px}
 .custom-periode{background:var(--surface-2);border-radius:10px;padding:.7rem;margin-bottom:.7rem;display:grid;gap:.5rem}
 .custom-periode .row{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
@@ -449,25 +455,25 @@ details.collapse .collapse-body{padding:0 1rem 1rem}
 /* ========== A4 PAPER ========== */
 .cetak-page{width:210mm;min-height:297mm;padding:25.4mm;background:#fff;margin:0 auto 20px;box-shadow:0 4px 24px rgba(0,0,0,.35);box-sizing:border-box;color:#1e293b;font-family:'Inter',system-ui,sans-serif;font-size:10pt;line-height:1.5;position:relative}
 .cetak-page:last-child{margin-bottom:20px}
-.cetak-kop{border-bottom:3px double #1e3a8a;padding-bottom:8px;margin-bottom:14px;text-align:center}
+.cetak-kop{border-bottom:3px double #166534;padding-bottom:8px;margin-bottom:14px;text-align:center}
 .cetak-kop .dinas{font-size:9.5pt;font-weight:600;color:#334155;letter-spacing:.3px}
 .cetak-kop .dinas-sub{font-size:9pt;font-weight:500;color:#475569}
-.cetak-kop .sekolah{font-size:16pt;font-weight:800;color:#1e3a8a;margin:3px 0 1px;letter-spacing:1px}
+.cetak-kop .sekolah{font-size:16pt;font-weight:800;color:#166534;margin:3px 0 1px;letter-spacing:1px}
 .cetak-kop .alamat{font-size:8.5pt;color:#64748b}
 .cetak-kop .meta{font-size:8pt;color:#94a3b8;margin-top:2px}
 .cetak-judul{font-size:13pt;text-align:center;font-weight:800;color:#0f172a;letter-spacing:.4px;margin:10px 0 3px}
 .cetak-sub{text-align:center;font-size:9.5pt;color:#64748b;margin-bottom:12px}
-.cetak-h3{font-size:10.5pt;font-weight:700;color:#1e293b;padding:5px 10px;background:#f1f5f9;border-left:4px solid #4F46E5;margin:14px 0 8px}
+.cetak-h3{font-size:10.5pt;font-weight:700;color:#1e293b;padding:5px 10px;background:#f1f5f9;border-left:4px solid #166534;margin:14px 0 8px}
 .cetak-ident{width:100%;border-collapse:collapse;margin:6px 0 12px;background:#f8fafc;border:1px solid #e2e8f0}
 .cetak-ident td{padding:6px 10px;font-size:10pt;vertical-align:top}
 .cetak-ident td.label{width:130px;font-weight:600;color:#475569;background:#f1f5f9}
 .cetak-summary{width:100%;border-collapse:separate;border-spacing:6px 0;margin:0 0 12px}
-.cetak-summary td{background:#EEF2FF;border:1px solid #C7D2FE;border-radius:6px;padding:8px 6px;text-align:center;vertical-align:middle}
-.cetak-summary .lbl{font-size:7.5pt;color:#4338CA;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
-.cetak-summary .val{font-size:15pt;font-weight:800;color:#1e1b4b;line-height:1.1;margin-top:2px}
+.cetak-summary td{background:#DCFCE7;border:1px solid #86EFAC;border-radius:6px;padding:8px 6px;text-align:center;vertical-align:middle}
+.cetak-summary .lbl{font-size:7.5pt;color:#14532d;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+.cetak-summary .val{font-size:15pt;font-weight:800;color:#14532d;line-height:1.1;margin-top:2px}
 .cetak-summary .val.sm{font-size:9.5pt}
 .cetak-tbl{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:9.5pt}
-.cetak-tbl thead th{background:#4F46E5;color:#fff;font-weight:600;padding:7px 6px;border:1px solid #4338CA;font-size:9pt;text-align:center}
+.cetak-tbl thead th{background:#166534;color:#fff;font-weight:600;padding:7px 6px;border:1px solid #14532d;font-size:9pt;text-align:center}
 .cetak-tbl tbody td{padding:6px;border:1px solid #e2e8f0;text-align:center;vertical-align:middle}
 .cetak-tbl tbody tr:nth-child(even) td{background:#f8fafc}
 .cetak-tbl td.l{text-align:left;font-weight:600;color:#1e293b}
@@ -582,6 +588,154 @@ input:-webkit-autofill:focus {
   -webkit-box-shadow: 0 0 0 1000px var(--surface) inset;
   transition: background-color 9999s ease-in-out 0s;
 }
+
+/* ====================================================================
+ * SIS v6.40 DESKTOP-FIRST REDESIGN (7KAIH v1.2)
+ * ==================================================================== */
+/* Split Login Card (matching SIS v6.40) */
+.lg-shell{width:100%;max-width:820px;border-radius:24px;overflow:hidden;background:var(--surface);border:1px solid var(--border);box-shadow:0 22px 50px -22px rgba(15,23,42,.22);display:grid;grid-template-columns:1fr;padding:0!important;gap:0!important;text-align:left!important;align-items:stretch!important;justify-content:stretch!important}
+.lg-brand{position:relative;padding:26px 24px 22px;background:linear-gradient(155deg,#14532d 0%,#166534 65%,#15803d 100%);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;border-bottom:3px solid #eab308}
+.lg-logo-box{width:62px;height:62px;border-radius:18px;background:#fff;box-shadow:0 10px 24px -8px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;color:#166534;flex:0 0 auto}
+.lg-logo-box .material-symbols-outlined{font-size:34px;opacity:1;color:#166534}
+.lg-brand-title{font-size:1.25rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:0;color:#fff}
+.lg-brand-sub{font-size:.82rem;opacity:.9;margin:4px 0 0;color:#DCFCE7}
+.lg-feats{display:none;width:100%;margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.18);flex-direction:column;gap:12px;text-align:left}
+.lg-feat{display:flex;align-items:center;gap:10px;font-size:.82rem;line-height:1.35;color:#F0FDF4}
+.lg-feat .material-symbols-outlined{width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.14);color:#f2b84b;display:inline-flex;align-items:center;justify-content:center;font-size:18px;flex:0 0 auto}
+.lg-form-pane{padding:28px 24px;display:flex;flex-direction:column;justify-content:center;gap:12px;background:var(--surface)}
+.lg-head-title{font-size:1.25rem;font-weight:800;color:var(--text);margin:0;letter-spacing:-.015em}
+.lg-head-sub{font-size:.86rem;color:var(--muted);margin:-4px 0 6px;line-height:1.4}
+.lg-form-pane .input-pin{max-width:none;width:100%;text-align:center;font-size:1.05rem;min-height:48px}
+.lg-submit{max-width:none!important;width:100%!important;min-height:48px!important;font-size:.95rem!important}
+.lg-form-pane .login-info{max-width:none;margin-top:6px;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:12px;padding:.8rem .95rem}
+
+/* Mobile active bottom nav pill */
+@media (max-width: 899px) {
+  .nav-item.active .material-symbols-outlined{background:var(--primary-l);padding:2px 14px;border-radius:999px;margin-bottom:2px}
+}
+
+/* Desktop >= 900px: SIS Emerald Left Sidebar + Clean White Header + Ergonomic Input Table */
+@media (min-width: 900px) {
+  #app:has(.login-wrap){max-width:820px!important;border-radius:24px!important;overflow:hidden!important;background:transparent!important;box-shadow:0 24px 60px -20px rgba(15,23,42,.22)!important}
+  #app:has(.login-wrap) .login-wrap.lg-shell{display:grid!important;grid-template-columns:1.05fr 1fr!important;min-height:440px!important;border-radius:24px!important;padding:0!important}
+  .lg-brand{padding:36px 32px!important;align-items:flex-start!important;text-align:left!important;border-bottom:none!important;border-right:3px solid #eab308!important}
+  .lg-feats{display:flex!important}
+  .lg-form-pane{padding:36px 34px!important}
+
+  /* Emerald left sidebar */
+  .bottom-nav{background:linear-gradient(180deg,#14532d 0%,#166534 100%)!important;border-right:none!important;padding:1.3rem .85rem!important}
+  .bottom-nav::before{color:rgba(220,252,231,.72)!important;letter-spacing:.12em!important;margin-bottom:.45rem!important}
+  .nav-item{color:rgba(255,255,255,.82)!important;border-radius:12px!important;position:relative;transition:background .15s,color .15s!important}
+  .nav-item:hover{background:rgba(255,255,255,.1)!important;color:#fff!important}
+  .nav-item.active{background:rgba(255,255,255,.18)!important;color:#fff!important;font-weight:700!important;box-shadow:inset 3px 0 0 #f2b84b}
+  .nav-item.active .material-symbols-outlined{color:#f2b84b!important}
+
+  /* Clean white header */
+  .app-header{background:#fff!important;border-bottom:1px solid #E2E8F0!important;box-shadow:0 1px 3px rgba(15,23,42,.04)!important}
+
+  /* Ergonomic keyboard-friendly Input table */
+  .data th{background:#166534!important;color:#fff!important;border-bottom:2px solid #14532d!important;letter-spacing:.03em!important}
+  .data tbody tr:nth-child(even){background:#F8FAFC}
+  .data tbody tr:hover{background:#F0FDF4!important}
+  .data tbody tr:focus-within{background:#DCFCE7!important;box-shadow:inset 3px 0 0 #166534}
+  .input-cell:focus{border-color:#166534!important;box-shadow:0 0 0 3px rgba(22,101,52,.18)!important;background:#fff!important}
+
+  /* Numeric alignment */
+  .stat .num{font-variant-numeric:tabular-nums}
+}
+
+/* ====================================================================
+ * SIS v6.40 INNER-TAB PROPORTIONAL LAYOUT (7KAIH v1.3)
+ * ==================================================================== */
+.cetak-shell{display:grid;grid-template-columns:1fr;gap:.85rem;align-items:start}
+.cetak-ctrl-card{margin-bottom:0!important}
+.cetak-guide-card{margin-bottom:0!important;background:linear-gradient(180deg,#F0FDF4 0%,#FFFFFF 68%)!important;border:1px solid #BBF7D0!important}
+.cetak-guide-card h3{font-size:.92rem;font-weight:800;color:#14532d;margin-bottom:.75rem;display:flex;align-items:center;gap:.45rem}
+.cetak-guide-card h3 .material-symbols-outlined{color:#166534;font-size:20px}
+.cetak-steps{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:.65rem;font-size:.83rem;color:#334155;line-height:1.45}
+.cetak-steps strong{color:#0f172a}
+.cetak-note{margin-top:1rem;padding:.7rem .85rem;border-radius:10px;background:#DCFCE7;border:1px solid #86EFAC;color:#14532d;font-size:.78rem;line-height:1.42;display:flex;align-items:flex-start;gap:.5rem}
+.cetak-note .material-symbols-outlined{font-size:18px;color:#166534;flex-shrink:0;margin-top:1px}
+
+/* KPI stat cards — crisp SIS accent line */
+.stat{border:1px solid #E2E8F0!important;border-top:3px solid #166534!important;border-radius:14px!important;box-shadow:0 1px 3px rgba(15,23,42,.04)!important;background:#fff!important}
+.stat:nth-child(2){border-top-color:#15803d!important}
+.stat:nth-child(3){border-top-color:#eab308!important}
+.stat:nth-child(4){border-top-color:#0284c7!important}
+
+/* Segmented control & preset active polish */
+.seg-btn.active{background:#166534!important;color:#fff!important;border-color:#166534!important;box-shadow:0 2px 8px -2px rgba(22,101,52,.35)}
+.preset-btn.active{background:#166534!important;color:#fff!important;border-color:#166534!important}
+
+@media (min-width: 960px) {
+  .cetak-shell{grid-template-columns:minmax(0,1.45fr) minmax(260px,340px);gap:1.1rem}
+  .cetak-guide-card{position:sticky;top:.5rem}
+  .card{border-color:#E2E8F0!important;box-shadow:0 2px 8px -4px rgba(15,23,42,.08)!important}
+  .section-title{color:#0f172a;letter-spacing:-.015em;padding-bottom:.25rem}
+  .data td{padding:.52rem .48rem!important}
+  .data th{padding:.64rem .48rem!important}
+}
+
+/* ====================================================================
+ * FULL-SCREEN EDGE-TO-EDGE DESKTOP SHELL (7KAIH v1.5)
+ * ==================================================================== */
+@media (min-width: 900px) {
+  #app:not(:has(.login-wrap)) {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+  }
+  .main {
+    padding: 1.5rem 2rem !important;
+  }
+  .app-header {
+    padding: .95rem 2rem !important;
+  }
+}
+@media (min-width: 1400px) {
+  #app:not(:has(.login-wrap)) {
+    max-width: none !important;
+  }
+  .main {
+    padding: 1.75rem 2.5rem !important;
+  }
+}
+
+/* Image Kop Surat (from Identitas_Sekolah Kop_URL, matching SIS) */
+.cetak-kop-img{border-bottom:none!important;padding-bottom:0!important;margin-bottom:12px!important}
+.cetak-kop-img img{width:100%;max-height:38mm;object-fit:contain;display:block;margin:0 auto}
+
+/* ====================================================================
+ * ADMIN PANEL MODAL (7KAIH v1.7 — token terpisah, hanya di memori)
+ * ==================================================================== */
+.btn-admin-trigger{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .65rem;border-radius:10px;border:1px solid var(--border);background:#F8FAFC;color:#475569;font-size:.75rem;font-weight:700;cursor:pointer;transition:var(--t)}
+.btn-admin-trigger:hover{background:#DCFCE7;border-color:#86EFAC;color:#14532d}
+.btn-admin-trigger .material-symbols-outlined{font-size:17px}
+.admin-modal{position:fixed;inset:0;background:rgba(15,23,42,.58);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:10004;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .18s}
+.admin-modal.show{opacity:1;pointer-events:auto}
+.admin-card{width:100%;max-width:540px;max-height:90dvh;overflow-y:auto;background:#fff;border-radius:20px;box-shadow:0 24px 60px -16px rgba(15,23,42,.35);padding:1.35rem 1.4rem}
+.admin-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:1rem;padding-bottom:.75rem;border-bottom:1px solid #E2E8F0}
+.admin-head h3{display:flex;align-items:center;gap:.45rem;font-size:1.05rem;font-weight:800;color:#14532d;margin:0}
+.admin-head h3 .material-symbols-outlined{color:#166534;font-size:22px}
+.admin-sec{border:1px solid #E2E8F0;border-radius:14px;padding:.9rem 1rem;margin-bottom:.85rem;background:#F8FAFC}
+.admin-sec h4{font-size:.82rem;font-weight:800;color:#0f172a;text-transform:uppercase;letter-spacing:.04em;margin:0 0 .55rem;display:flex;align-items:center;gap:.35rem}
+.admin-sec.danger{background:#FEF2F2;border-color:#FECACA}
+.admin-sec.danger h4{color:#991B1B}
+.admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem}
+.admin-pill{background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:.45rem .5rem;text-align:center}
+.admin-pill .k{font-size:.68rem;color:#64748b;font-weight:700}
+.admin-pill .v{font-size:1.1rem;font-weight:800;color:#166534;font-variant-numeric:tabular-nums}
+.admin-input{width:100%;padding:.65rem .8rem;border:1.5px solid #CBD5E1;border-radius:10px;font-size:.9rem;background:#fff;outline:none;transition:var(--t)}
+.admin-input:focus{border-color:#166534;box-shadow:0 0 0 3px #DCFCE7}
+.admin-row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.admin-row .admin-input{flex:1;min-width:180px}
+.btn-danger{background:#DC2626;color:#fff;border:none;border-radius:10px;padding:.65rem 1rem;font-weight:700;font-size:.86rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:42px;transition:var(--t)}
+.btn-danger:hover:not(:disabled){background:#B91C1C}
+.btn-danger:disabled{opacity:.55;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -599,7 +753,7 @@ input:-webkit-autofill:focus {
  * ==================================================================== */
 const CFG = Object.freeze({
   API: 'https://script.google.com/macros/s/AKfycbzOsHTfGQlozVMr6X5nEfFlqYJqZhdevocMqdKKMp71QnK-sBLQb_fHM3YSgVqAytJyVA/exec',
-  LS_TOKEN: 'k7_token', LS_VER: 'k7_ver', LS_BOOT: 'k7_boot',
+  LS_TOKEN: 'k7_token', LS_VER: 'k7_ver', LS_DATA_VER: 'k7_dver', LS_BOOT: 'k7_boot',
   LS_LOGS: 'k7_logs_', LS_IDX: 'k7_logs_idx', LS_DRAFT: 'k7_draft_',
   LS_PROFILE: 'k7_profile',
   BOOT_TTL: 6 * 60 * 60 * 1000,
@@ -631,7 +785,7 @@ const KATEGORI = Object.freeze([
   { key:'Skor_Sosial',   label:'Bermasyarakat', max:4 },
   { key:'Skor_Tidur',    label:'Cepat Tidur',   max:4 }
 ]);
-const CHART_COLORS = Object.freeze(['#4F46E5','#0EA5E9','#06B6D4','#14B8A6','#F59E0B','#EA580C','#A855F7','#10B981','#EAB308','#EC4899','#F43F5E','#64748B']);
+const CHART_COLORS = Object.freeze(['#166534','#0EA5E9','#06B6D4','#14B8A6','#F59E0B','#EA580C','#A855F7','#10B981','#EAB308','#EC4899','#F43F5E','#64748B']);
 
 const SARAN = Object.freeze({
   Skor_Bangun:'Membiasakan jam tidur yang cukup dan alarm pagi dapat membantu ananda bangun lebih awal.',
@@ -908,7 +1062,7 @@ const BootCache = {
     if (Date.now() - b.ts > CFG.BOOT_TTL) return null;
     return b;
   },
-  write(data) { LS.set(CFG.LS_BOOT, { ...data, ts: Date.now() }); LS.set(CFG.LS_VER, data.v); },
+  write(data) { LS.set(CFG.LS_BOOT, { ...data, ts: Date.now() }); LS.set(CFG.LS_VER, data.v); if (data.dataV) LS.set(CFG.LS_DATA_VER, data.dataV); },
   invalidate() { LS.del(CFG.LS_BOOT); LS.del(CFG.LS_VER); }
 };
 
@@ -931,7 +1085,7 @@ const LogsCache = {
     const c = LS.get(k);
     if (!c || !c.ts) return null;
     if (Date.now() - c.ts > CFG.LOGS_TTL) return null;
-    if (c.v !== LS.get(CFG.LS_VER)) return null;
+    const curDV = LS.get(CFG.LS_DATA_VER) || LS.get(CFG.LS_VER); if (c.v && curDV && c.v !== curDV) return null;
     if (f && f.kelas) {
       const profile = Profile.read();
       if (!profile || profile.kelas !== f.kelas) return null;
@@ -940,7 +1094,7 @@ const LogsCache = {
   },
   write(f, logs) {
     const k = CFG.LS_LOGS + LogsCache.key(f);
-    const payload = { v: LS.get(CFG.LS_VER), logs, ts: Date.now() };
+    const payload = { v: LS.get(CFG.LS_DATA_VER) || LS.get(CFG.LS_VER), logs, ts: Date.now() };
     const size = JSON.stringify(payload).length;
     if (size > CFG.MAX_ENTRY_BYTES) return;
     if (!LS.set(k, payload)) {
@@ -1005,7 +1159,7 @@ const Draft = {
  *                              API
  * ==================================================================== */
 const Api = {
-  _token: () => sessionStorage.getItem(CFG.LS_TOKEN),
+  _token: () => { try { return localStorage.getItem(CFG.LS_TOKEN) || sessionStorage.getItem(CFG.LS_TOKEN); } catch (_) { return null; } },
   async _fetch(url, opts = {}) {
     const ctrl = new AbortController();
     const tid = setTimeout(() => ctrl.abort(), CFG.FETCH_TIMEOUT);
@@ -1057,7 +1211,7 @@ const Api = {
   },
   _check(data) {
     if (data && data.error === 'Unauthorized') {
-      sessionStorage.removeItem(CFG.LS_TOKEN);
+      try { localStorage.removeItem(CFG.LS_TOKEN); sessionStorage.removeItem(CFG.LS_TOKEN); } catch (_) {}
       BootCache.invalidate(); LogsCache.invalidateAll();
       toast('Sesi berakhir, silakan masuk kembali.', 'error');
       setTimeout(() => location.reload(), 800);
@@ -1223,13 +1377,34 @@ const PrintEngine = {
   _charts: [],
   _renderSeq: 0,
 
+  _normKopUrl(u) {
+    const s = String(u || '').trim();
+    if (!s) return '';
+    const m = s.match(/\/file\/d\/([a-zA-Z0-9_-]{15,})/) || s.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
+    if (m && /drive\.google\.com/i.test(s)) return 'https://lh3.googleusercontent.com/d/' + m[1];
+    return /^https?:\/\//i.test(s) ? s : '';
+  },
   kop(ident) {
-    return `<div class="cetak-kop">
-      <div class="dinas">${esc(ident.dinas)}</div>
-      <div class="dinas-sub">${esc(ident.dinasSub)}</div>
-      <div class="sekolah">${esc(ident.nama)}</div>
-      <div class="alamat">${esc(ident.alamat)}</div>
-      <div class="meta">NPSN: ${esc(ident.npsn)} · Akreditasi ${esc(ident.akreditasi)} · ${esc(ident.website)}</div>
+    const info = ident || {};
+    const url = PrintEngine._normKopUrl(info.kopUrl);
+    const textKop = `<div class="cetak-kop">
+      <div class="dinas">${esc(info.dinas || '')}</div>
+      <div class="dinas-sub">${esc(info.dinasSub || '')}</div>
+      <div class="sekolah">${esc(info.nama || '')}</div>
+      <div class="alamat">${esc(info.alamat || '')}</div>
+      <div class="meta">NPSN: ${esc(info.npsn || '')} · Akreditasi ${esc(info.akreditasi || '')} · ${esc(info.website || '')}</div>
+    </div>`;
+    if (!url) return textKop;
+    return `<div class="cetak-kop cetak-kop-img">
+      <img src="${esc(url)}" alt="Kop Surat ${esc(info.nama || '')}" referrerpolicy="no-referrer"
+        onerror="this.parentElement.style.display='none';if(this.parentElement.nextElementSibling)this.parentElement.nextElementSibling.style.display='block';" />
+    </div>
+    <div class="cetak-kop" style="display:none">
+      <div class="dinas">${esc(info.dinas || '')}</div>
+      <div class="dinas-sub">${esc(info.dinasSub || '')}</div>
+      <div class="sekolah">${esc(info.nama || '')}</div>
+      <div class="alamat">${esc(info.alamat || '')}</div>
+      <div class="meta">NPSN: ${esc(info.npsn || '')} · Akreditasi ${esc(info.akreditasi || '')} · ${esc(info.website || '')}</div>
     </div>`;
   },
   identTable(pairs) {
@@ -1318,7 +1493,7 @@ const PrintEngine = {
       }
     }, dpr);
   },
-  async renderChartPerbandingan(canvasId, points, dpr = 2) { return PrintEngine.renderChartTren(canvasId, points, '#4F46E5', dpr); },
+  async renderChartPerbandingan(canvasId, points, dpr = 2) { return PrintEngine.renderChartTren(canvasId, points, '#166534', dpr); },
   pointsTrendMingguan(logs) {
     const g = new Map();
     for (const r of logs) {
@@ -1577,7 +1752,7 @@ class BaseTab {
 class App {
   constructor() {
     this.root = $('#app');
-    this.token = sessionStorage.getItem(CFG.LS_TOKEN);
+    this.token = (() => { try { const t = localStorage.getItem(CFG.LS_TOKEN) || sessionStorage.getItem(CFG.LS_TOKEN); if (t) { localStorage.setItem(CFG.LS_TOKEN, t); sessionStorage.removeItem(CFG.LS_TOKEN); } return t; } catch (_) { return null; } })();
     this.boot = null;
     this.profile = null;
     this.tabs = {};
@@ -1597,7 +1772,7 @@ class App {
     try {
       const ok = await Api.verify(this.token);
       if (!ok) {
-        sessionStorage.removeItem(CFG.LS_TOKEN);
+        try { localStorage.removeItem(CFG.LS_TOKEN); sessionStorage.removeItem(CFG.LS_TOKEN); } catch (_) {}
         BootCache.invalidate(); LogsCache.invalidateAll();
         location.reload(); return;
       }
@@ -1637,6 +1812,171 @@ class App {
   }
   onBootstrapReady() { Object.values(this.tabs).forEach(t => t.onBootReady && t.onBootReady(this.boot)); }
 
+  async _adminPost(action, extra = {}) {
+    const res = await fetch(CFG.API + '?action=' + encodeURIComponent(action), {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ adminToken: this._adminToken || '', ...extra })
+    });
+    const text = await res.text();
+    let data = {};
+    try { data = JSON.parse(text); } catch (_) { throw new Error('Respons server tidak valid.'); }
+    return data;
+  }
+
+  showAdminModal() {
+    let modal = document.getElementById('adminModal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'adminModal';
+      modal.className = 'admin-modal';
+      modal.innerHTML = `<div class="admin-card" id="adminCard"></div>`;
+      modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('show'); });
+      document.body.appendChild(modal);
+    }
+    const card = modal.querySelector('#adminCard');
+    const renderLogin = () => {
+      card.innerHTML = `
+        <div class="admin-head">
+          <h3><span class="material-symbols-outlined">admin_panel_settings</span> Panel Admin 7KAIH</h3>
+          <button class="btn-icon" id="admClose" aria-label="Tutup"><span class="material-symbols-outlined">close</span></button>
+        </div>
+        <p style="font-size:.84rem;color:#64748b;margin:0 0 .85rem;line-height:1.45">Masukkan kode akses admin.</p>
+        <div class="admin-row">
+          <input type="password" id="admTokenInp" class="admin-input" placeholder="Token Admin" autocomplete="off" />
+          <button class="btn btn-primary" id="admVerifyBtn" style="width:auto;min-width:120px;min-height:42px;padding:.6rem 1rem">Masuk</button>
+        </div>`;
+      card.querySelector('#admClose').onclick = () => modal.classList.remove('show');
+      const inp = card.querySelector('#admTokenInp');
+      const btn = card.querySelector('#admVerifyBtn');
+      const doVerify = async () => {
+        if (this._adminBusy) return;
+        const t = inp.value.trim();
+        if (!t) return toast('Masukkan Token Admin dulu.', 'error');
+        this._adminBusy = true;
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span>';
+        try {
+          this._adminToken = t;
+          const res = await this._adminPost('admin_verify');
+          if (!res.ok) {
+            this._adminToken = '';
+            return toast(res.error || 'Token Admin salah.', 'error');
+          }
+          renderPanel(res.summary);
+        } catch (err) {
+          this._adminToken = '';
+          toast(err.message || 'Gagal terhubung ke server.', 'error');
+        } finally {
+          this._adminBusy = false;
+          if (btn) { btn.disabled = false; btn.textContent = 'Masuk'; }
+        }
+      };
+      btn.onclick = doVerify;
+      inp.addEventListener('keypress', e => { if (e.key === 'Enter') doVerify(); });
+      setTimeout(() => inp.focus(), 80);
+    };
+
+    const renderPanel = (sum) => {
+      const counts = (sum && sum.counts) || {};
+      const pills = Object.keys(counts).map(k => `<div class="admin-pill"><div class="k">${esc(k)}</div><div class="v">${counts[k]}</div></div>`).join('');
+      card.innerHTML = `
+        <div class="admin-head">
+          <h3><span class="material-symbols-outlined">admin_panel_settings</span> Panel Admin · Total ${sum ? sum.total : 0} Siswa</h3>
+          <button class="btn-icon" id="admClose" aria-label="Tutup"><span class="material-symbols-outlined">close</span></button>
+        </div>
+        <div class="admin-sec">
+          <h4><span class="material-symbols-outlined" style="font-size:17px">groups</span> Ringkasan Siswa per Kelas</h4>
+          <div class="admin-grid">${pills}</div>
+          <div style="margin-top:.6rem;display:flex;justify-content:flex-end">
+            <button class="btn btn-ghost" id="admSyncBtn" style="width:auto;min-height:38px;padding:.45rem .85rem;font-size:.82rem">
+              <span class="material-symbols-outlined" style="font-size:17px">sync</span> Sync Cache
+            </button>
+          </div>
+        </div>
+        <div class="admin-sec">
+          <h4><span class="material-symbols-outlined" style="font-size:17px">image</span> Kop Surat Cetak (Kop_URL)</h4>
+          <div class="admin-row">
+            <input type="url" id="admKopInp" class="admin-input" placeholder="https://... (PNG/JPG atau link Drive)" value="${esc((sum && sum.kopUrl) || '')}" />
+            <button class="btn btn-primary" id="admSaveKopBtn" style="width:auto;min-height:42px;padding:.55rem 1rem;font-size:.84rem">Simpan Kop</button>
+          </div>
+        </div>
+        <div class="admin-sec danger">
+          <h4><span class="material-symbols-outlined" style="font-size:17px">school</span> Naik Kelas Otomatis</h4>
+          <p style="font-size:.78rem;color:#7F1D1D;margin:0 0 .6rem;line-height:1.42">Auto-backup <code>Master_Siswa</code> → arsipkan <b>Kelas 6</b> ke <code>Arsip_Lulus_YYYY</code> → naikkan <b>Kelas 1–5 → 2–6</b> (NIS &amp; Ortu tetap utuh). Ketik <b>NAIK</b> untuk konfirmasi.</p>
+          <div class="admin-row">
+            <input type="text" id="admNaikInp" class="admin-input" placeholder="Ketik NAIK" autocomplete="off" />
+            <button class="btn-danger" id="admNaikBtn">
+              <span class="material-symbols-outlined" style="font-size:18px">upgrade</span> Jalankan
+            </button>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:.3rem">
+          <button class="btn-ghost" id="admLogoutBtn" style="padding:.4rem .7rem;font-size:.78rem;border:1px solid #E2E8F0;border-radius:8px;cursor:pointer">Kunci Sesi Admin</button>
+          <span style="font-size:.72rem;color:#94a3b8">v${esc((sum && sum.metaVersion) || '-')}</span>
+        </div>`;
+
+      card.querySelector('#admClose').onclick = () => modal.classList.remove('show');
+      card.querySelector('#admLogoutBtn').onclick = () => { this._adminToken = ''; renderLogin(); };
+
+      card.querySelector('#admSyncBtn').onclick = async (e) => {
+        if (this._adminBusy) return;
+        const b = e.currentTarget;
+        this._adminBusy = true; b.disabled = true;
+        try {
+          const r = await this._adminPost('admin_sync');
+          if (!r.ok) return toast(r.error || 'Gagal sync.', 'error');
+          BootCache.invalidate();
+          toast(r.message || 'Cache disegarkan.', 'success');
+          renderPanel(r.summary);
+        } catch (err) { toast(err.message || 'Gagal sync.', 'error'); }
+        finally { this._adminBusy = false; b.disabled = false; }
+      };
+
+      card.querySelector('#admSaveKopBtn').onclick = async (e) => {
+        if (this._adminBusy) return;
+        const b = e.currentTarget;
+        const kopUrl = card.querySelector('#admKopInp').value.trim();
+        this._adminBusy = true; b.disabled = true;
+        try {
+          const r = await this._adminPost('admin_set_kop', { kopUrl });
+          if (!r.ok) return toast(r.error || 'Gagal menyimpan Kop_URL.', 'error');
+          BootCache.invalidate();
+          this.loadBootstrap(true);
+          toast(r.message || 'Kop_URL tersimpan.', 'success');
+          renderPanel(r.summary);
+        } catch (err) { toast(err.message || 'Gagal menyimpan Kop_URL.', 'error'); }
+        finally { this._adminBusy = false; b.disabled = false; }
+      };
+
+      card.querySelector('#admNaikBtn').onclick = async (e) => {
+        if (this._adminBusy) return;
+        const confirmText = card.querySelector('#admNaikInp').value.trim().toUpperCase();
+        if (confirmText !== 'NAIK') return toast('Ketik NAIK untuk konfirmasi.', 'error');
+        const b = e.currentTarget;
+        this._adminBusy = true; b.disabled = true;
+        b.innerHTML = '<span class="spinner"></span><span>Memproses...</span>';
+        try {
+          const r = await this._adminPost('admin_naik_kelas', { confirmText });
+          if (!r.ok) return toast(r.error || 'Gagal naik kelas.', 'error');
+          BootCache.invalidate(); LogsCache.invalidateAll();
+          this.loadBootstrap(true);
+          toast(`Selesai! ${r.promotedCount} naik kelas, ${r.graduatedCount} lulus (backup: ${r.backupName}).`, 'success');
+          renderPanel(r.summary);
+        } catch (err) { toast(err.message || 'Gagal naik kelas.', 'error'); }
+        finally { this._adminBusy = false; if (b) { b.disabled = false; b.innerHTML = '<span class="material-symbols-outlined" style="font-size:18px">upgrade</span> Jalankan'; } }
+      };
+    };
+
+    if (this._adminToken) {
+      renderPanel(null);
+      this._adminPost('admin_summary').then(r => { if (r.ok) renderPanel(r.summary); else { this._adminToken = ''; renderLogin(); } }).catch(() => { this._adminToken = ''; renderLogin(); });
+    } else {
+      renderLogin();
+    }
+    modal.classList.add('show');
+  }
+
   showProfileModal(isChange = false) {
     const modal = $('#profileModal');
     modal.innerHTML = `
@@ -1674,41 +2014,73 @@ class App {
   renderLogin() {
     const uid = 'k7_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     this.root.innerHTML = `
-      <div class="login-wrap">
-        <div class="logo-box"><span class="material-symbols-outlined">checklist</span></div>
-        <h2 class="login-title">7 Kebiasaan Anak</h2>
-        <p class="login-sub">Sistem Penilaian Mingguan<br>SD Negeri 1 Godegan</p>
-        <input type="text" id="pinInput" class="input-pin" placeholder="PIN Akses Guru"
-          inputmode="numeric" pattern="[0-9]*" maxlength="20"
-          name="${uid}" data-form-type="other"
-          autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" translate="no" />
-        <button class="btn btn-primary" id="btnLogin" style="max-width:340px">
-          <span>Masuk Aplikasi</span>
-          <span class="material-symbols-outlined" style="font-size:18px">login</span>
-        </button>
-        <div class="login-info">
-          <h3><span class="material-symbols-outlined" style="font-size:16px">info</span> Tentang Aplikasi</h3>
-          <p>Sistem pencatatan kebiasaan mingguan siswa — bangun pagi, ibadah, olahraga, makan sehat, belajar, bersosialisasi, dan tidur.</p>
-        </div>
+      <div class="login-wrap lg-shell">
+        <aside class="lg-brand">
+          <div class="lg-logo-box"><span class="material-symbols-outlined">checklist</span></div>
+          <div>
+            <h1 class="lg-brand-title">7 Kebiasaan Anak Hebat</h1>
+            <p class="lg-brand-sub">SD Negeri 1 Godegan · Srandakan, Bantul</p>
+          </div>
+          <div class="lg-feats">
+            <div class="lg-feat"><span class="material-symbols-outlined">edit_square</span><span>Pencatatan kebiasaan mingguan cepat &amp; nyaman</span></div>
+            <div class="lg-feat"><span class="material-symbols-outlined">bar_chart</span><span>Dasbor analisis kelas &amp; sekolah otomatis</span></div>
+            <div class="lg-feat"><span class="material-symbols-outlined">print</span><span>Pratinjau &amp; cetak laporan A4 resmi sekolah</span></div>
+          </div>
+        </aside>
+        <section class="lg-form-pane">
+          <h2 class="lg-head-title">Masuk Akses Guru</h2>
+          <p class="lg-head-sub">Masukkan PIN guru untuk mulai mengelola jurnal kelas.</p>
+          <input type="text" id="pinInput" class="input-pin" placeholder="PIN Akses Guru"
+            inputmode="numeric" pattern="[0-9]*" maxlength="20"
+            name="${uid}" data-form-type="other"
+            autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" translate="no" />
+          <button class="btn btn-primary lg-submit" id="btnLogin">
+            <span>Masuk Aplikasi</span>
+            <span class="material-symbols-outlined" style="font-size:18px">login</span>
+          </button>
+          <div class="login-info">
+            <h3><span class="material-symbols-outlined" style="font-size:16px">offline_pin</span> Aman &amp; Tersimpan Lokal</h3>
+            <p>Sesi dan draf nilai tersimpan aman di perangkat sehingga tetap nyaman dipakai saat jaringan melambat.</p>
+          </div>
+          <div style="text-align:center;margin-top:4px">
+            <button type="button" id="btnOpenAdminLogin" style="font-size:.78rem;font-weight:700;color:#64748b;display:inline-flex;align-items:center;gap:.3rem;padding:.3rem .6rem;border-radius:8px;cursor:pointer" onmouseover="this.style.color='#166534';this.style.background='#F0FDF4'" onmouseout="this.style.color='#64748b';this.style.background='transparent'">
+              <span class="material-symbols-outlined" style="font-size:15px">admin_panel_settings</span>
+              <span>Akses Admin</span>
+            </button>
+          </div>
+        </section>
       </div>`;
     const inp = $('#pinInput');
     inp.addEventListener('focus', () => setTimeout(() => inp.scrollIntoView({ block: 'center', behavior: 'smooth' }), 300));
     inp.addEventListener('input', () => { inp.value = inp.value.replace(/[^0-9]/g, '').slice(0, 20); });
     $('#btnLogin').onclick = () => this.handleLogin();
+    const admLoginBtn = $('#btnOpenAdminLogin');
+    if (admLoginBtn) admLoginBtn.onclick = () => this.showAdminModal();
     inp.addEventListener('keypress', e => { if (e.key === 'Enter') this.handleLogin(); });
   }
   async handleLogin() {
+    if (this._loginBusy) return;
     const inp = $('#pinInput');
-    const pin = inp.value.trim();
+    const pin = (inp ? inp.value : '').trim();
     if (!pin) return toast('PIN tidak boleh kosong.', 'error');
     const btn = $('#btnLogin');
-    btn.disabled = true;
-    btn.innerHTML = '<span class="spinner"></span><span>Memeriksa...</span>';
-    const ok = await Api.verify(pin);
-    btn.disabled = false;
-    btn.innerHTML = '<span>Masuk Aplikasi</span><span class="material-symbols-outlined" style="font-size:18px">login</span>';
+    this._loginBusy = true;
+    if (btn) {
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span><span>Memeriksa...</span>';
+    }
+    let ok = false;
+    try {
+      ok = await Api.verify(pin);
+    } finally {
+      this._loginBusy = false;
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = '<span>Masuk Aplikasi</span><span class="material-symbols-outlined" style="font-size:18px">login</span>';
+      }
+    }
     if (ok) {
-      sessionStorage.setItem(CFG.LS_TOKEN, pin);
+      try { localStorage.setItem(CFG.LS_TOKEN, pin); sessionStorage.removeItem(CFG.LS_TOKEN); } catch (_) { try { sessionStorage.setItem(CFG.LS_TOKEN, pin); } catch (__) {} }
       this.token = pin;
       BootCache.invalidate(); LogsCache.invalidateAll();
       this.profile = Profile.read();
@@ -1757,7 +2129,7 @@ class App {
     $('#btnChangeKelas').onclick = () => this.showProfileModal(true);
     $('#hdrKelasBadge').onclick = () => this.showProfileModal(true);
     $('#btnLogout').onclick = () => {
-      sessionStorage.removeItem(CFG.LS_TOKEN);
+      try { localStorage.removeItem(CFG.LS_TOKEN); sessionStorage.removeItem(CFG.LS_TOKEN); } catch (_) {}
       BootCache.invalidate();
       LogsCache.invalidateAll();
       location.reload();
@@ -2740,8 +3112,9 @@ class CetakTab extends BaseTab {
   render() {
     const profile = this.app.profile;
     this.el.innerHTML = `
-      <h2 class="section-title"><span class="material-symbols-outlined">print</span> Cetak & Preview</h2>
-      <div class="card">
+      <h2 class="section-title"><span class="material-symbols-outlined">print</span> Cetak &amp; Preview</h2>
+      <div class="cetak-shell">
+      <div class="card cetak-ctrl-card">
         <div class="seg-control">
           <button class="seg-btn${this.jenis === 'rapor' ? ' active' : ''}" data-jenis="rapor"><span class="material-symbols-outlined">person</span><span>Rapor</span></button>
           <button class="seg-btn${this.jenis === 'kelas' ? ' active' : ''}" data-jenis="kelas"><span class="material-symbols-outlined">groups</span><span>Kelas</span></button>
@@ -2776,8 +3149,18 @@ class CetakTab extends BaseTab {
           <span class="material-symbols-outlined">visibility</span> Tampilkan Preview
         </button>
       </div>
-      <div class="empty" style="padding:1rem">
-        <p style="font-size:.78rem;max-width:420px">Preview WYSIWYG — persis seperti hasil cetak. Setelah preview muncul, klik <b>Cetak / PDF</b>.</p>
+      <aside class="card cetak-guide-card">
+        <h3><span class="material-symbols-outlined">tips_and_updates</span> Panduan Cetak A4</h3>
+        <ol class="cetak-steps">
+          <li><strong>Pilih jenis laporan</strong> — Rapor siswa, rekap kelas, atau rekap sekolah.</li>
+          <li><strong>Atur periode</strong> — Bulanan, semester, tahunan, atau rentang khusus.</li>
+          <li><strong>Tampilkan Preview</strong> — Hasil WYSIWYG siap disimpan PDF atau dicetak A4.</li>
+        </ol>
+        <div class="cetak-note">
+          <span class="material-symbols-outlined">verified</span>
+          <span>Gunakan orientasi sesuai pratinjau dan matikan opsi <em>Header/Footer</em> browser agar margin rapor bersih.</span>
+        </div>
+      </aside>
       </div>`;
     this._bind();
   }
