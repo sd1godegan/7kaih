@@ -1,5 +1,5 @@
-// Service Worker — 7kaih-v1.9 (SD Negeri 1 Godegan)
-const CACHE_NAME = '7kaih-v1.9';
+// Service Worker — 7kaih-v2.3 (SD Negeri 1 Godegan)
+const CACHE_NAME = '7kaih-v2.3';
 const APP_SHELL = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {

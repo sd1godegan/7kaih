@@ -479,9 +479,12 @@ details.collapse .collapse-body{padding:0 1rem 1rem}
 .cetak-tbl td.l{text-align:left;font-weight:600;color:#1e293b}
 .cetak-tbl td.c{text-align:center}
 .badge{display:inline-block;padding:2px 10px;border-radius:10px;font-size:8.5pt;font-weight:700}
-.badge-baik{background:#D1FAE5;color:#065f46}
+.badge-sangat-baik{background:#D1FAE5;color:#065f46}
+.badge-baik{background:#E0F2FE;color:#075985}
 .badge-cukup{background:#FEF3C7;color:#92400e}
 .badge-kurang{background:#FFE4E6;color:#9f1239}
+.badge-terbiasa{background:#ECFDF5;color:#047857;border:1px solid #A7F3D0}
+.badge-belum{background:#FFF1F2;color:#BE123C;border:1px solid #FECDD3}
 .cetak-chart-wrap{margin:6px 0 12px;padding:10px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:4px;text-align:center}
 .cetak-chart-wrap canvas{display:block;margin:0 auto;max-width:100%;height:auto}
 .cetak-catatan{background:#fefce8;border-left:4px solid #eab308;padding:10px 14px;margin:8px 0 12px;font-size:9.5pt;color:#422006}
@@ -715,17 +718,25 @@ input:-webkit-autofill:focus {
 .btn-admin-trigger{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .65rem;border-radius:10px;border:1px solid var(--border);background:#F8FAFC;color:#475569;font-size:.75rem;font-weight:700;cursor:pointer;transition:var(--t)}
 .btn-admin-trigger:hover{background:#DCFCE7;border-color:#86EFAC;color:#14532d}
 .btn-admin-trigger .material-symbols-outlined{font-size:17px}
-.admin-modal{position:fixed;inset:0;background:rgba(15,23,42,.58);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:10004;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .18s}
+.admin-modal{position:fixed;inset:0;background:#F8FAFC;z-index:10004;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .18s;display:flex;flex-direction:column}
 .admin-modal.show{opacity:1;pointer-events:auto}
-.admin-card{width:100%;max-width:540px;max-height:90dvh;overflow-y:auto;background:#fff;border-radius:20px;box-shadow:0 24px 60px -16px rgba(15,23,42,.35);padding:1.35rem 1.4rem}
+.admin-topbar{position:sticky;top:0;z-index:5;background:linear-gradient(135deg,#14532d,#166534);color:#fff;padding:.85rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem;box-shadow:0 4px 16px -6px rgba(15,23,42,.28)}
+.admin-topbar .brand{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1rem;letter-spacing:-.01em}
+.admin-topbar .brand .material-symbols-outlined{color:#f2b84b;font-size:24px}
+.admin-topbar .brand small{display:block;font-size:.7rem;font-weight:600;color:#DCFCE7;opacity:.92}
+.admin-back{display:inline-flex;align-items:center;gap:.35rem;padding:.45rem .8rem;border-radius:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:.8rem;font-weight:700;cursor:pointer;transition:var(--t);white-space:nowrap}
+.admin-back:hover{background:rgba(255,255,255,.24)}
+.admin-card{width:100%;max-width:980px;margin:0 auto;padding:1.25rem 1rem 3rem;flex:1}
+.admin-login-box{max-width:440px;margin:3rem auto;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:1.6rem;box-shadow:0 16px 40px -18px rgba(15,23,42,.2)}
 .admin-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:1rem;padding-bottom:.75rem;border-bottom:1px solid #E2E8F0}
 .admin-head h3{display:flex;align-items:center;gap:.45rem;font-size:1.05rem;font-weight:800;color:#14532d;margin:0}
 .admin-head h3 .material-symbols-outlined{color:#166534;font-size:22px}
-.admin-sec{border:1px solid #E2E8F0;border-radius:14px;padding:.9rem 1rem;margin-bottom:.85rem;background:#F8FAFC}
-.admin-sec h4{font-size:.82rem;font-weight:800;color:#0f172a;text-transform:uppercase;letter-spacing:.04em;margin:0 0 .55rem;display:flex;align-items:center;gap:.35rem}
+.admin-sec{border:1px solid #E2E8F0;border-radius:16px;padding:1.1rem 1.2rem;margin-bottom:1rem;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+.admin-sec h4{font-size:.82rem;font-weight:800;color:#14532d;text-transform:uppercase;letter-spacing:.04em;margin:0 0 .6rem;display:flex;align-items:center;gap:.35rem}
 .admin-sec.danger{background:#FEF2F2;border-color:#FECACA}
 .admin-sec.danger h4{color:#991B1B}
-.admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem}
+.admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+@media(min-width:680px){.admin-grid{grid-template-columns:repeat(6,1fr)}}
 .admin-pill{background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:.45rem .5rem;text-align:center}
 .admin-pill .k{font-size:.68rem;color:#64748b;font-weight:700}
 .admin-pill .v{font-size:1.1rem;font-weight:800;color:#166534;font-variant-numeric:tabular-nums}
@@ -756,7 +767,7 @@ input:-webkit-autofill:focus {
 /* ====================================================================
  *                              CONFIG
  * ==================================================================== */
-const APP_VER = 'v1.9';
+const APP_VER = 'v2.3';
 const CFG = Object.freeze({
   API: 'https://script.google.com/macros/s/AKfycbzOsHTfGQlozVMr6X5nEfFlqYJqZhdevocMqdKKMp71QnK-sBLQb_fHM3YSgVqAytJyVA/exec',
   LS_TOKEN: 'k7_token', LS_VER: 'k7_ver', LS_DATA_VER: 'k7_dver', LS_BOOT: 'k7_boot',
@@ -807,7 +818,7 @@ const SARAN = Object.freeze({
   Skor_Sosial:'Mendorong ananda untuk lebih aktif berinteraksi dan membantu di lingkungan sekitar.',
   Skor_Tidur:'Membiasakan waktu tidur malam yang lebih awal dan konsisten.'
 });
-const THRESHOLD = Object.freeze({ BAIK: 0.875, CUKUP: 0.625 });
+const THRESHOLD = Object.freeze({ SANGAT_BAIK: 0.85, BAIK: 0.70, CUKUP: 0.50, TERBIASA: 2 / 3 });
 
 /* ====================================================================
  *                              UTIL
@@ -1317,10 +1328,22 @@ const Stats = {
     return t;
   },
   deltaTren(tren) { if (!tren) return 0; let s = 0; for (const k of KATEGORI) s += tren[k.key].delta; return s / KATEGORI.length; },
+  poinTotal(rataObj) {
+    let total = 0, maks = 0;
+    for (const kt of KATEGORI) { total += num(rataObj[kt.key]); maks += kt.max; }
+    const persen = maks ? Math.round(Math.min(total, maks) / maks * 100) : 0;
+    return { total, maks, persen };
+  },
   status(ratio) {
+    if (ratio >= THRESHOLD.SANGAT_BAIK) return { cls: 'sangat-baik', txt: 'Sangat Baik' };
     if (ratio >= THRESHOLD.BAIK) return { cls: 'baik', txt: 'Baik' };
     if (ratio >= THRESHOLD.CUKUP) return { cls: 'cukup', txt: 'Cukup' };
-    return { cls: 'kurang', txt: 'Perlu Perhatian' };
+    return { cls: 'kurang', txt: 'Perlu Pendampingan' };
+  },
+  terbiasa(ratio) {
+    return ratio >= THRESHOLD.TERBIASA
+      ? { cls: 'terbiasa', txt: 'Sudah Terbiasa' }
+      : { cls: 'belum', txt: 'Belum Terbiasa' };
   },
   rekapPerSiswa(rows) {
     const map = new Map();
@@ -1424,11 +1447,13 @@ const PrintEngine = {
     for (let i = 0; i < KATEGORI.length; i++) {
       const k = KATEGORI[i];
       const val = rata[k.key];
-      const disp = k.max === 4 ? val.toFixed(2) : val.toFixed(1);
-      const st = Stats.status(norm[i] / 4);
-      rows += `<tr><td class="l">${esc(k.label)}</td><td class="c">${disp}</td><td class="c"><span class="badge badge-${st.cls}">${st.txt}</span></td></tr>`;
+      const ratio = norm[i] / 4;
+      const disp = k.max === 4 ? val.toFixed(2) : `${val.toFixed(1)}/${k.max}`;
+      const st = Stats.status(ratio);
+      const tb = Stats.terbiasa(ratio);
+      rows += `<tr><td class="l">${esc(k.label)}</td><td class="c">${disp}</td><td class="c"><span class="badge badge-${st.cls}">${st.txt}</span></td><td class="c"><span class="badge badge-${tb.cls}">${tb.txt}</span></td></tr>`;
     }
-    return `<table class="cetak-tbl"><thead><tr><th style="text-align:left">Kebiasaan</th><th>Rata-rata</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table>`;
+    return `<table class="cetak-tbl"><thead><tr><th style="text-align:left">Kebiasaan</th><th>Rata-rata</th><th>Predikat</th><th>Status Kebiasaan</th></tr></thead><tbody>${rows}</tbody></table>`;
   },
   catatan(paras) {
     const html = paras.filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('');
@@ -1563,12 +1588,17 @@ const PrintEngine = {
       <h2 class="cetak-judul">LAPORAN KEBIASAAN ANAK</h2>
       <p class="cetak-sub">Periode ${periodeText}</p>
       ${PrintEngine.identTable([['Nama Siswa', siswa.Nama_Siswa], ['Kelas', siswa.Kelas], ['NIS', siswa.NIS], ['Periode', periodeText]])}
-      ${PrintEngine.summary([
-        { label: 'Rata-rata', value: rataKes.toFixed(2) },
-        { label: 'Minggu Tercatat', value: logPeriode.length },
-        { label: 'Terbaik', value: KATEGORI[best].label, small: true },
-        { label: 'Perlu Perhatian', value: KATEGORI[worst].label, small: true }
-      ])}
+      ${(() => {
+        const pt = Stats.poinTotal(rata);
+        const st = Stats.status(pt.persen / 100);
+        const tb = Stats.terbiasa(pt.persen / 100);
+        return PrintEngine.summary([
+          { label: 'Capaian (SIS)', value: `${pt.persen}%` },
+          { label: 'Poin / Maks', value: `${pt.total.toFixed(1)}/${pt.maks}` },
+          { label: 'Predikat', value: st.txt, small: true },
+          { label: 'Status Panduan', value: tb.txt, small: true }
+        ]);
+      })()}
       <h3 class="cetak-h3">Rata-rata Skor per Kebiasaan</h3>
       ${PrintEngine.skorTable(rata, norm)}
       <h3 class="cetak-h3">Grafik Rata-rata Kebiasaan</h3>
@@ -1591,7 +1621,7 @@ const PrintEngine = {
       if (norm[i] > norm[best]) best = i;
       if (norm[i] < norm[worst]) worst = i;
     }
-    const perlu = perS.filter(s => s.rataKes < 2.5);
+    const perlu = perS.filter(s => Stats.poinTotal(s.rata).persen < 50);
     const wali = opts.waliKelas[kelas] || { nama: '', nip: '' };
     const periodeText = opts.periodeLabel || `${opts.bulanAwal} – ${opts.bulanAkhir} ${opts.tahunAkhir || opts.tahunAwal}`;
     return `<div class="cetak-page">
@@ -1599,19 +1629,23 @@ const PrintEngine = {
       <h2 class="cetak-judul">LAPORAN KEBIASAAN KELAS</h2>
       <p class="cetak-sub">Periode ${periodeText}</p>
       ${PrintEngine.identTable([['Kelas', kelas], ['Jumlah Siswa', `${perS.length} siswa`], ['Periode', periodeText]])}
-      ${PrintEngine.summary([
-        { label: 'Siswa Terdata', value: perS.length },
-        { label: 'Rata-rata Kelas', value: rataKes.toFixed(2) },
-        { label: 'Terbaik', value: KATEGORI[best].label, small: true },
-        { label: 'Perlu Perhatian', value: KATEGORI[worst].label, small: true }
-      ])}
+      ${(() => {
+        const pt = Stats.poinTotal(rata);
+        const st = Stats.status(pt.persen / 100);
+        return PrintEngine.summary([
+          { label: 'Siswa Terdata', value: perS.length },
+          { label: 'Capaian Kelas', value: `${pt.persen}%` },
+          { label: 'Predikat', value: st.txt, small: true },
+          { label: 'Perlu Perhatian', value: KATEGORI[worst].label, small: true }
+        ]);
+      })()}
       <h3 class="cetak-h3">Rata-rata Skor Kelas per Kebiasaan</h3>
       ${PrintEngine.skorTable(rata, norm)}
       <h3 class="cetak-h3">Grafik Rata-rata Kebiasaan Kelas</h3>
       ${PrintEngine.chartWrap('c-kls-kat', 600, 400)}
       ${perlu.length > 0 ? `<h3 class="cetak-h3">Siswa yang Perlu Pendampingan</h3>
-        <table class="cetak-tbl"><thead><tr><th style="text-align:left">Nama Siswa</th><th>Rata-rata</th></tr></thead>
-        <tbody>${perlu.map(s => `<tr><td class="l">${esc(s.nama)}</td><td class="c">${s.rataKes.toFixed(2)}</td></tr>`).join('')}</tbody></table>` : ''}
+        <table class="cetak-tbl"><thead><tr><th style="text-align:left">Nama Siswa</th><th>Capaian</th><th>Predikat</th></tr></thead>
+        <tbody>${perlu.map(s => { const pt = Stats.poinTotal(s.rata); const st = Stats.status(pt.persen / 100); return `<tr><td class="l">${esc(s.nama)}</td><td class="c">${pt.persen}%</td><td class="c"><span class="badge badge-${st.cls}">${st.txt}</span></td></tr>`; }).join('')}</tbody></table>` : ''}
       ${logPeriode.length >= 4 ? `<h3 class="cetak-h3">Tren Mingguan Kelas</h3>${PrintEngine.chartWrap('c-kls-tren', 600, 180)}` : ''}
       ${PrintEngine.footer(
         `<h3 class="cetak-h3">Catatan</h3>${PrintEngine.catatan([Stats.narasiKelas(kelas, norm, tren, perS.length)])}`,
@@ -1622,39 +1656,50 @@ const PrintEngine = {
   buildSekolahPage(logPeriode, opts) {
     const rekap = KELAS.map(kelas => {
       const r = logPeriode.filter(x => x.Kelas === kelas);
-      if (!r.length) return { kelas, jumlah: 0, rata: null, norm: null, rataKes: null };
+      if (!r.length) return { kelas, jumlah: 0, rata: null, norm: null, rataKes: null, persen: null, jmlTerbiasa: 0, pctTerbiasa: 0 };
       const perS = Stats.rekapPerSiswa(r);
       const rata = Stats.rataKelas(r);
       const norm = Stats.normArr(rata);
-      return { kelas, jumlah: perS.length, rata, norm, rataKes: Stats.keseluruhan(norm) };
+      const pt = Stats.poinTotal(rata);
+      const jmlTerbiasa = perS.filter(s => Stats.poinTotal(s.rata).persen >= 200 / 3).length;
+      const pctTerbiasa = perS.length ? Math.round((jmlTerbiasa / perS.length) * 100) : 0;
+      return { kelas, jumlah: perS.length, rata, norm, rataKes: Stats.keseluruhan(norm), persen: pt.persen, jmlTerbiasa, pctTerbiasa };
     });
     const terisi = rekap.filter(r => r.rataKes !== null);
-    const rataSek = terisi.length ? terisi.reduce((s, r) => s + r.rataKes, 0) / terisi.length : 0;
     const best = terisi.length ? terisi.reduce((a, b) => b.rataKes > a.rataKes ? b : a) : null;
     const worst = terisi.length ? terisi.reduce((a, b) => b.rataKes < a.rataKes ? b : a) : null;
     const totalSiswa = rekap.reduce((s, r) => s + (r.jumlah || 0), 0);
+    const totalTerbiasa = rekap.reduce((s, r) => s + (r.jmlTerbiasa || 0), 0);
+    const pctTerbiasaSek = totalSiswa ? Math.round((totalTerbiasa / totalSiswa) * 100) : 0;
     const periodeText = opts.periodeLabel || `${opts.bulanAwal} – ${opts.bulanAkhir} ${opts.tahunAkhir || opts.tahunAwal}`;
+    const catatanTerbiasa = totalSiswa
+      ? `Secara keseluruhan, ${totalTerbiasa} dari ${totalSiswa} siswa (${pctTerbiasaSek}%) sudah masuk kategori Sudah Terbiasa (capaian ≥ 2/3 atau 66,7% sesuai Panduan Kemendikdasmen 2025).`
+      : '';
     return `<div class="cetak-page">
       ${PrintEngine.kop(opts.identitas)}
       <h2 class="cetak-judul">LAPORAN KEBIASAAN SELURUH SEKOLAH</h2>
       <p class="cetak-sub">Periode ${periodeText}</p>
-      ${PrintEngine.identTable([['Periode', periodeText], ['Jumlah Kelas', `${terisi.length} dari 6 kelas`], ['Total Siswa Tercatat', `${totalSiswa} siswa`]])}
+      ${PrintEngine.identTable([['Periode', periodeText], ['Jumlah Kelas', `${terisi.length} dari 6 kelas`], ['Total Siswa Tercatat', `${totalSiswa} siswa`], ['Sudah Terbiasa (≥ 66,7%)', `${totalTerbiasa} dari ${totalSiswa} siswa (${pctTerbiasaSek}%)`]])}
       ${PrintEngine.summary([
         { label: 'Kelas Tercatat', value: terisi.length + '/6' },
-        { label: 'Rata-rata', value: rataSek.toFixed(2) },
+        { label: 'Sudah Terbiasa', value: `${pctTerbiasaSek}%` },
         { label: 'Kelas Terbaik', value: best ? best.kelas : '-', small: true },
         { label: 'Perlu Perhatian', value: worst ? worst.kelas : '-', small: true }
       ])}
       <h3 class="cetak-h3">Rekapitulasi per Kelas</h3>
       <table class="cetak-tbl">
-        <thead><tr><th style="text-align:left">Kelas</th><th>Jml Siswa</th><th>Rata-rata</th></tr></thead>
-        <tbody>${rekap.map(r => `<tr><td class="l">${esc(r.kelas)}</td><td class="c">${r.jumlah || '-'}</td><td class="c">${r.rataKes !== null ? r.rataKes.toFixed(2) : '<i style="color:#94a3b8">Belum ada</i>'}</td></tr>`).join('')}</tbody>
+        <thead><tr><th style="text-align:left">Kelas</th><th>Jml Siswa</th><th>Capaian</th><th>Sudah Terbiasa</th><th>Predikat</th></tr></thead>
+        <tbody>${rekap.map(r => {
+          if (r.persen === null) return `<tr><td class="l">${esc(r.kelas)}</td><td class="c">-</td><td class="c" colspan="3"><i style="color:#94a3b8">Belum ada data</i></td></tr>`;
+          const st = Stats.status(r.persen / 100);
+          return `<tr><td class="l">${esc(r.kelas)}</td><td class="c">${r.jumlah}</td><td class="c">${r.persen}%</td><td class="c">${r.jmlTerbiasa}/${r.jumlah} (${r.pctTerbiasa}%)</td><td class="c"><span class="badge badge-${st.cls}">${st.txt}</span></td></tr>`;
+        }).join('')}</tbody>
       </table>
       <h3 class="cetak-h3">Grafik Perbandingan Antar Kelas</h3>
       ${PrintEngine.chartWrap('c-sek-perbandingan', 600, 230)}
       ${logPeriode.length >= 4 ? `<h3 class="cetak-h3">Tren Mingguan Sekolah</h3>${PrintEngine.chartWrap('c-sek-tren', 600, 180)}` : ''}
       ${PrintEngine.footer(
-        `<h3 class="cetak-h3">Catatan</h3>${PrintEngine.catatan([Stats.narasiSekolah(rekap)])}`,
+        `<h3 class="cetak-h3">Catatan</h3>${PrintEngine.catatan([catatanTerbiasa, Stats.narasiSekolah(rekap)])}`,
         { single: true, label: 'Mengetahui,<br>Kepala Sekolah', nama: opts.identitas.kepsek || '', nip: opts.identitas.kepsekNip || '' }
       )}
     </div>`;
@@ -1836,23 +1881,33 @@ class App {
       modal = document.createElement('div');
       modal.id = 'adminModal';
       modal.className = 'admin-modal';
-      modal.innerHTML = `<div class="admin-card" id="adminCard"></div>`;
-      modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('show'); });
+      modal.innerHTML = `
+        <header class="admin-topbar">
+          <div class="brand">
+            <span class="material-symbols-outlined">admin_panel_settings</span>
+            <span>Panel Admin 7KAIH<small>SD Negeri 1 Godegan · ${APP_VER}</small></span>
+          </div>
+          <button type="button" class="admin-back" id="admBackTop">
+            <span class="material-symbols-outlined" style="font-size:18px">arrow_back</span> Kembali
+          </button>
+        </header>
+        <main class="admin-card" id="adminCard"></main>`;
+      modal.querySelector('#admBackTop').onclick = () => modal.classList.remove('show');
       document.body.appendChild(modal);
     }
     const card = modal.querySelector('#adminCard');
     const renderLogin = () => {
       card.innerHTML = `
-        <div class="admin-head">
-          <h3><span class="material-symbols-outlined">admin_panel_settings</span> Panel Admin 7KAIH</h3>
-          <button class="btn-icon" id="admClose" aria-label="Tutup"><span class="material-symbols-outlined">close</span></button>
-        </div>
-        <p style="font-size:.84rem;color:#64748b;margin:0 0 .85rem;line-height:1.45">Masukkan kode akses admin.</p>
-        <div class="admin-row">
-          <input type="password" id="admTokenInp" class="admin-input" placeholder="Token Admin" autocomplete="off" />
-          <button class="btn btn-primary" id="admVerifyBtn" style="width:auto;min-width:120px;min-height:42px;padding:.6rem 1rem">Masuk</button>
+        <div class="admin-login-box">
+          <div class="admin-head">
+            <h3><span class="material-symbols-outlined">lock</span> Masuk Admin</h3>
+          </div>
+          <p style="font-size:.86rem;color:#64748b;margin:0 0 .9rem;line-height:1.45">Masukkan kode akses admin.</p>
+          <div class="admin-row">
+            <input type="password" id="admTokenInp" class="admin-input" placeholder="Kode akses admin" autocomplete="off" />
+            <button class="btn btn-primary" id="admVerifyBtn" style="width:auto;min-width:110px;min-height:42px;padding:.6rem 1rem">Masuk</button>
+          </div>
         </div>`;
-      card.querySelector('#admClose').onclick = () => modal.classList.remove('show');
       const inp = card.querySelector('#admTokenInp');
       const btn = card.querySelector('#admVerifyBtn');
       const doVerify = async () => {
@@ -1889,7 +1944,7 @@ class App {
       card.innerHTML = `
         <div class="admin-head">
           <h3><span class="material-symbols-outlined">admin_panel_settings</span> Panel Admin · Total ${sum ? sum.total : 0} Siswa</h3>
-          <button class="btn-icon" id="admClose" aria-label="Tutup"><span class="material-symbols-outlined">close</span></button>
+          
         </div>
         <div class="admin-sec">
           <h4><span class="material-symbols-outlined" style="font-size:17px">groups</span> Ringkasan Siswa per Kelas</h4>
@@ -1907,6 +1962,29 @@ class App {
             <button class="btn btn-primary" id="admSaveKopBtn" style="width:auto;min-height:42px;padding:.55rem 1rem;font-size:.84rem">Simpan Kop</button>
           </div>
         </div>
+        <div class="admin-sec">
+          <h4><span class="material-symbols-outlined" style="font-size:17px">table_view</span> Rekap Pemantauan 7KAIH (Format Excel ≥ 2,26)</h4>
+          <p style="font-size:.76rem;color:#64748b;margin:0 0 .55rem;line-height:1.4">Persentase murid <b>Konsisten &amp; Sangat Konsisten (skor 2,26–4,00)</b> per kelas untuk 7 kebiasaan inti (<i>Beribadah</i> = gabungan 5 salat &amp; sunah).</p>
+          <div style="display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin-bottom:.6rem">
+            <select id="admRkTahun" class="admin-input" style="max-width:105px;padding:.45rem .6rem;font-size:.82rem">
+              ${[2025, 2026, 2027].map(y => `<option value="${y}" ${y === new Date().getFullYear() ? 'selected' : ''}>${y}</option>`).join('')}
+            </select>
+            <select id="admRkAwal" class="admin-input" style="max-width:130px;padding:.45rem .6rem;font-size:.82rem">
+              ${BULAN.map(b => `<option value="${b}" ${b === 'Juli' ? 'selected' : ''}>${b}</option>`).join('')}
+            </select>
+            <span style="font-size:.8rem;color:#64748b">s.d.</span>
+            <select id="admRkAkhir" class="admin-input" style="max-width:130px;padding:.45rem .6rem;font-size:.82rem">
+              ${BULAN.map(b => `<option value="${b}" ${b === 'Desember' ? 'selected' : ''}>${b}</option>`).join('')}
+            </select>
+            <button class="btn btn-primary" id="admRkLoadBtn" style="width:auto;min-height:38px;padding:.45rem .85rem;font-size:.82rem">
+              <span class="material-symbols-outlined" style="font-size:17px">analytics</span> Tampilkan
+            </button>
+            <button class="btn btn-ghost" id="admRkCopyBtn" style="width:auto;min-height:38px;padding:.45rem .85rem;font-size:.82rem;display:none">
+              <span class="material-symbols-outlined" style="font-size:17px">content_copy</span> Salin ke Excel
+            </button>
+          </div>
+          <div id="admRkOut" style="overflow-x:auto;font-size:.76rem"></div>
+        </div>
         <div class="admin-sec danger">
           <h4><span class="material-symbols-outlined" style="font-size:17px">school</span> Naik Kelas Otomatis</h4>
           <p style="font-size:.78rem;color:#7F1D1D;margin:0 0 .6rem;line-height:1.42">Auto-backup <code>Master_Siswa</code> → arsipkan <b>Kelas 6</b> ke <code>Arsip_Lulus_YYYY</code> → naikkan <b>Kelas 1–5 → 2–6</b> (NIS &amp; Ortu tetap utuh). Ketik <b>NAIK</b> untuk konfirmasi.</p>
@@ -1922,7 +2000,6 @@ class App {
           <span style="font-size:.72rem;color:#94a3b8">v${esc((sum && sum.metaVersion) || '-')}</span>
         </div>`;
 
-      card.querySelector('#admClose').onclick = () => modal.classList.remove('show');
       card.querySelector('#admLogoutBtn').onclick = () => { this._adminToken = ''; renderLogin(); };
 
       card.querySelector('#admSyncBtn').onclick = async (e) => {
@@ -1953,6 +2030,73 @@ class App {
           renderPanel(r.summary);
         } catch (err) { toast(err.message || 'Gagal menyimpan Kop_URL.', 'error'); }
         finally { this._adminBusy = false; b.disabled = false; }
+      };
+
+      let _lastRk = null;
+      const rkOut = card.querySelector('#admRkOut');
+      const rkCopyBtn = card.querySelector('#admRkCopyBtn');
+      const fmtPct = v => v === null || v === undefined ? '-' : String(v).replace('.', ',') + '%';
+      card.querySelector('#admRkLoadBtn').onclick = async (e) => {
+        if (this._adminBusy) return;
+        const b = e.currentTarget;
+        const tahun = card.querySelector('#admRkTahun').value;
+        const bulanAwal = card.querySelector('#admRkAwal').value;
+        const bulanAkhir = card.querySelector('#admRkAkhir').value;
+        this._adminBusy = true; b.disabled = true;
+        b.innerHTML = '<span class="spinner"></span>';
+        rkCopyBtn.style.display = 'none';
+        try {
+          const r = await this._adminPost('admin_rekap_pemantauan', { tahun, bulanAwal, bulanAkhir, threshold: 2.26 });
+          if (!r.ok) return toast(r.error || 'Gagal memuat rekap.', 'error');
+          _lastRk = r;
+          const cols = [
+            ['bangun','Bangun'], ['beribadah','Ibadah'], ['olahraga','Olahraga'],
+            ['makan','Makan'], ['belajar','Belajar'], ['bermasyarakat','Sosial'], ['tidur','Tidur']
+          ];
+          const th = cols.map(c => `<th style="padding:.4rem .35rem;border:1px solid #cbd5e1;background:#166534;color:#fff;font-size:.7rem">${c[1]}</th>`).join('');
+          const body = r.rows.map(rw => `
+            <tr>
+              <td style="padding:.35rem .45rem;border:1px solid #e2e8f0;font-weight:700;text-align:center">${esc(rw.romawi)}</td>
+              <td style="padding:.35rem .4rem;border:1px solid #e2e8f0;text-align:center" title="Terdata: ${rw.terdata} / Master: ${rw.jumlahMaster}">${rw.terdata}/${rw.jumlahMaster}</td>
+              ${cols.map(c => `<td style="padding:.35rem .35rem;border:1px solid #e2e8f0;text-align:center">${fmtPct(rw.pct[c[0]])}</td>`).join('')}
+              <td style="padding:.35rem .4rem;border:1px solid #e2e8f0;text-align:center;font-weight:700;color:#166534">${fmtPct(rw.rataRata)}</td>
+            </tr>`).join('');
+          const foot = `
+            <tr style="background:#f0fdf4;font-weight:700">
+              <td colspan="2" style="padding:.4rem .45rem;border:1px solid #cbd5e1;text-align:center">RERATA</td>
+              ${cols.map(c => `<td style="padding:.4rem .35rem;border:1px solid #cbd5e1;text-align:center">${fmtPct(r.rerata[c[0]])}</td>`).join('')}
+              <td style="padding:.4rem .4rem;border:1px solid #cbd5e1;text-align:center;color:#166534">${fmtPct(r.rerataTotal)}</td>
+            </tr>`;
+          rkOut.innerHTML = `
+            <table style="width:100%;border-collapse:collapse;min-width:560px">
+              <thead><tr>
+                <th style="padding:.4rem .35rem;border:1px solid #cbd5e1;background:#166534;color:#fff;font-size:.7rem">Kls</th>
+                <th style="padding:.4rem .35rem;border:1px solid #cbd5e1;background:#166534;color:#fff;font-size:.7rem">Siswa</th>
+                ${th}
+                <th style="padding:.4rem .35rem;border:1px solid #cbd5e1;background:#14532d;color:#fff;font-size:.7rem">Rata²</th>
+              </tr></thead>
+              <tbody>${body}${foot}</tbody>
+            </table>
+            <p style="font-size:.7rem;color:#64748b;margin:.4rem 0 0">Periode ${esc(r.bulanAwal)}–${esc(r.bulanAkhir)} ${esc(r.tahun)} · ${r.totalLogs} entri jurnal. Kolom Siswa = terdata/master.</p>`;
+          rkCopyBtn.style.display = 'inline-flex';
+        } catch (err) {
+          toast(err.message || 'Gagal memuat rekap.', 'error');
+        } finally {
+          this._adminBusy = false;
+          if (b) { b.disabled = false; b.innerHTML = '<span class="material-symbols-outlined" style="font-size:17px">analytics</span> Tampilkan'; }
+        }
+      };
+
+      rkCopyBtn.onclick = async () => {
+        if (!_lastRk) return;
+        const fields = ['bangun','beribadah','olahraga','makan','belajar','bermasyarakat','tidur'];
+        const tsv = _lastRk.rows.map(rw => fields.map(f => rw.pct[f] === null ? '' : String(rw.pct[f]).replace('.', ',')).join('\t')).join('\n');
+        try {
+          await navigator.clipboard.writeText(tsv);
+          toast('Angka C9:I14 tersalin! Tempel (Paste) langsung ke Excel.', 'success');
+        } catch (_) {
+          toast('Gagal menyalin otomatis. Silakan salin dari tabel.', 'error');
+        }
       };
 
       card.querySelector('#admNaikBtn').onclick = async (e) => {
@@ -2615,9 +2759,14 @@ class InputTab extends BaseTab {
                 <tr><td>Bangun Pagi</td><td>Sebelum 05.00</td><td>05.00-05.30</td><td>05.30-06.00</td><td>Setelah 06.00</td></tr>
                 <tr><td>Cepat Tidur</td><td>Sebelum 21.00</td><td>21.00-21.30</td><td>21.30-22.00</td><td>Setelah 22.00</td></tr>
                 <tr><td>Aktivitas Lainnya</td><td>Setiap Hari</td><td>4-6×/pekan</td><td>1-3×/pekan</td><td>Tidak Pernah</td></tr>
-                <tr><td>Salat 5 Waktu</td><td colspan="4" style="text-align:center">Angka 0-7 = jumlah hari terlaksana minggu ini</td></tr>
+                <tr><td>Salat 5 Waktu</td><td colspan="4" style="text-align:center">Angka 0–7 = jumlah hari terlaksana minggu ini (maks. 35 poin)</td></tr>
               </tbody>
             </table>
+            <p style="margin:.6rem 0 0;font-size:.76rem;color:var(--muted);line-height:1.45">
+              <strong>Selaras SIS &amp; Panduan 2025:</strong> Total maks. <strong>63 poin</strong> (35 salat + 28 kebiasaan lain).
+              Predikat: <strong>Sangat Baik</strong> ≥85% · <strong>Baik</strong> ≥70% · <strong>Cukup</strong> ≥50% · <strong>Perlu Pendampingan</strong> &lt;50%.
+              Status kebiasaan: <strong>Sudah Terbiasa</strong> ≥ 2/3 (66,7%).
+            </p>
           </div>
         </div>
       </details>
@@ -2899,7 +3048,7 @@ class DashKelasTab extends BaseTab {
     resultEl.innerHTML = `
       <div class="stats-grid">
         <div class="stat"><div class="num">${perS.length}</div><div class="lbl">Siswa</div></div>
-        <div class="stat pos"><div class="num">${rataKes.toFixed(2)}</div><div class="lbl">Rata-rata</div></div>
+        <div class="stat pos"><div class="num">${Stats.poinTotal(rataKelas).persen}%</div><div class="lbl">${esc(Stats.status(Stats.poinTotal(rataKelas).persen / 100).txt)}</div></div>
         <div class="stat"><div class="num sm" style="color:var(--positive)">${esc(KATEGORI[best].label)}</div><div class="lbl">Terbaik</div></div>
         <div class="stat"><div class="num sm" style="color:var(--negative)">${esc(KATEGORI[worst].label)}</div><div class="lbl">Perlu Perhatian</div></div>
       </div>
@@ -2925,7 +3074,7 @@ class DashKelasTab extends BaseTab {
         <div class="collapse-body">
           <div class="table-wrap" style="max-height:60vh">
             <table class="data">
-              <thead><tr><th class="sticky-l" style="min-width:150px">Nama</th>${KATEGORI.map(k => `<th>${esc(k.label)}</th>`).join('')}<th>Rata</th></tr></thead>
+              <thead><tr><th class="sticky-l" style="min-width:150px">Nama</th>${KATEGORI.map(k => `<th>${esc(k.label)}</th>`).join('')}<th>%</th><th>Predikat</th></tr></thead>
               <tbody>${perS.map(s => `<tr>
                 <td class="sticky-l">${esc(s.nama)}</td>
                 ${KATEGORI.map(k => {
@@ -2935,7 +3084,7 @@ class DashKelasTab extends BaseTab {
                   const d = k.max === 4 ? v.toFixed(2) : v.toFixed(1);
                   return `<td class="${cls}">${d}</td>`;
                 }).join('')}
-                <td style="font-weight:700;color:var(--primary)">${s.rataKes.toFixed(2)}</td>
+                ${(() => { const pt = Stats.poinTotal(s.rata); const st = Stats.status(pt.persen / 100); return `<td style="font-weight:700;color:var(--primary)">${pt.persen}%</td><td><span class="badge badge-${st.cls}" style="font-size:.7rem;white-space:nowrap">${st.txt}</span></td>`; })()}
               </tr>`).join('')}</tbody>
             </table>
           </div>
@@ -3032,29 +3181,33 @@ class DashSekolahTab extends BaseTab {
   async _render(rows, filter) {
     const rekap = KELAS.map(kelas => {
       const r = rows.filter(x => x.Kelas === kelas);
-      if (!r.length) return { kelas, jumlah: 0, rata: null, norm: null, rataKes: null, minggu: 0 };
+      if (!r.length) return { kelas, jumlah: 0, rata: null, norm: null, rataKes: null, persen: null, jmlTerbiasa: 0, pctTerbiasa: 0, minggu: 0 };
       const perS = Stats.rekapPerSiswa(r);
       const rata = Stats.rataKelas(r);
       const norm = Stats.normArr(rata);
+      const pt = Stats.poinTotal(rata);
+      const jmlTerbiasa = perS.filter(s => Stats.poinTotal(s.rata).persen >= 200 / 3).length;
+      const pctTerbiasa = perS.length ? Math.round((jmlTerbiasa / perS.length) * 100) : 0;
       const minggu = new Set(r.map(x => `${x.Tahun}|${x.Bulan}|${x.Minggu_Ke}`)).size;
-      return { kelas, jumlah: perS.length, rata, norm, rataKes: Stats.keseluruhan(norm), minggu };
+      return { kelas, jumlah: perS.length, rata, norm, rataKes: Stats.keseluruhan(norm), persen: pt.persen, jmlTerbiasa, pctTerbiasa, minggu };
     });
     const terisi = rekap.filter(r => r.rataKes !== null);
-    const rataSek = terisi.length ? terisi.reduce((s, r) => s + r.rataKes, 0) / terisi.length : 0;
     const best = terisi.length ? terisi.reduce((a, b) => b.rataKes > a.rataKes ? b : a) : null;
     const worst = terisi.length ? terisi.reduce((a, b) => b.rataKes < a.rataKes ? b : a) : null;
     const totalSiswa = rekap.reduce((s, r) => s + (r.jumlah || 0), 0);
+    const totalTerbiasa = rekap.reduce((s, r) => s + (r.jmlTerbiasa || 0), 0);
+    const pctTerbiasaSek = totalSiswa ? Math.round((totalTerbiasa / totalSiswa) * 100) : 0;
     const totalMinggu = new Set(rows.map(r => `${r.Tahun}|${r.Bulan}|${r.Minggu_Ke}`)).size;
     const periodeText = filter.bulanAwal === filter.bulanAkhir ? `${filter.bulanAwal} ${filter.tahunAwal}` : `${filter.bulanAwal} – ${filter.bulanAkhir} ${filter.tahunAwal}`;
     const resultEl = $('#dsResult');
     resultEl.innerHTML = `
       <div class="stats-grid">
         <div class="stat"><div class="num">${terisi.length}/6</div><div class="lbl">Kelas</div></div>
-        <div class="stat pos"><div class="num">${rataSek.toFixed(2)}</div><div class="lbl">Rata-rata</div></div>
+        <div class="stat pos"><div class="num">${pctTerbiasaSek}%</div><div class="lbl">Sudah Terbiasa</div></div>
         <div class="stat"><div class="num sm" style="color:var(--positive)">${esc(best ? best.kelas : '-')}</div><div class="lbl">Terbaik</div></div>
         <div class="stat"><div class="num sm" style="color:var(--negative)">${esc(worst ? worst.kelas : '-')}</div><div class="lbl">Perhatian</div></div>
       </div>
-      <div class="info-bar"><span class="material-symbols-outlined">info</span><span>${esc(periodeText)} · ${totalMinggu} minggu · ${totalSiswa} siswa</span></div>
+      <div class="info-bar"><span class="material-symbols-outlined">info</span><span>${esc(periodeText)} · ${totalMinggu} minggu · ${totalTerbiasa}/${totalSiswa} siswa Sudah Terbiasa (${pctTerbiasaSek}%)</span></div>
       <details class="collapse"><summary><span class="material-symbols-outlined">bar_chart</span> Rata-rata Antar Kelas</summary>
         <div class="collapse-body"><div style="position:relative;height:300px"><canvas id="dsChart1"></canvas></div></div>
       </details>
@@ -3065,12 +3218,15 @@ class DashSekolahTab extends BaseTab {
         <div class="collapse-body">
           <div class="table-wrap">
             <table class="data">
-              <thead><tr><th class="sticky-l" style="min-width:80px">Kelas</th><th>Jml</th><th>Mgg</th>${KATEGORI.map(k => `<th>${esc(k.label)}</th>`).join('')}<th>Rata</th></tr></thead>
+              <thead><tr><th class="sticky-l" style="min-width:80px">Kelas</th><th>Jml</th><th>Mgg</th>${KATEGORI.map(k => `<th>${esc(k.label)}</th>`).join('')}<th>%</th><th>Terbiasa</th><th>Predikat</th></tr></thead>
               <tbody>${rekap.map(r => {
-                if (!r.jumlah) return `<tr><td class="sticky-l">${esc(r.kelas)}</td><td colspan="${KATEGORI.length + 3}" style="color:var(--muted);font-style:italic">Belum ada</td></tr>`;
+                if (!r.jumlah) return `<tr><td class="sticky-l">${esc(r.kelas)}</td><td colspan="${KATEGORI.length + 5}" style="color:var(--muted);font-style:italic">Belum ada</td></tr>`;
+                const st = Stats.status(r.persen / 100);
                 return `<tr><td class="sticky-l">${esc(r.kelas)}</td><td>${r.jumlah}</td><td>${r.minggu}</td>
                   ${KATEGORI.map(k => { const v = r.rata[k.key]; const ratio = v / k.max; const cls = ratio >= THRESHOLD.BAIK ? 'skor-baik' : (ratio >= THRESHOLD.CUKUP ? 'skor-cukup' : 'skor-kurang'); const d = k.max === 4 ? v.toFixed(2) : v.toFixed(1); return `<td class="${cls}">${d}</td>`; }).join('')}
-                  <td style="font-weight:700;color:var(--positive)">${r.rataKes.toFixed(2)}</td></tr>`;
+                  <td style="font-weight:700;color:var(--primary)">${r.persen}%</td>
+                  <td style="white-space:nowrap;font-weight:600">${r.jmlTerbiasa}/${r.jumlah} (${r.pctTerbiasa}%)</td>
+                  <td><span class="badge badge-${st.cls}" style="font-size:.7rem;white-space:nowrap">${st.txt}</span></td></tr>`;
               }).join('')}</tbody>
             </table>
           </div>
