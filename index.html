@@ -736,6 +736,11 @@ input:-webkit-autofill:focus {
 .btn-danger{background:#DC2626;color:#fff;border:none;border-radius:10px;padding:.65rem 1rem;font-weight:700;font-size:.86rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:42px;transition:var(--t)}
 .btn-danger:hover:not(:disabled){background:#B91C1C}
 .btn-danger:disabled{opacity:.55;cursor:not-allowed}
+
+.sidebar-ver{display:none}
+@media (min-width: 900px) {
+  .sidebar-ver{display:block;margin-top:auto;padding:.65rem .8rem .1rem;font-size:.72rem;font-weight:600;color:rgba(220,252,231,.65);letter-spacing:.03em;border-top:1px solid rgba(255,255,255,.12)}
+}
 </style>
 </head>
 <body>
@@ -751,6 +756,7 @@ input:-webkit-autofill:focus {
 /* ====================================================================
  *                              CONFIG
  * ==================================================================== */
+const APP_VER = 'v1.9';
 const CFG = Object.freeze({
   API: 'https://script.google.com/macros/s/AKfycbzOsHTfGQlozVMr6X5nEfFlqYJqZhdevocMqdKKMp71QnK-sBLQb_fHM3YSgVqAytJyVA/exec',
   LS_TOKEN: 'k7_token', LS_VER: 'k7_ver', LS_DATA_VER: 'k7_dver', LS_BOOT: 'k7_boot',
@@ -2048,6 +2054,7 @@ class App {
               <span>Akses Admin</span>
             </button>
           </div>
+          <div style="text-align:center;font-size:.72rem;color:#94a3b8;font-weight:600;letter-spacing:.02em;margin-top:-2px">7KAIH ${APP_VER} · SDN 1 Godegan</div>
         </section>
       </div>`;
     const inp = $('#pinInput');
@@ -2124,6 +2131,7 @@ class App {
         <button class="nav-item" data-tab="dashkelas"><span class="material-symbols-outlined">bar_chart</span><span>Dash</span></button>
         <button class="nav-item" data-tab="dashsekolah"><span class="material-symbols-outlined">domain</span><span>Sekolah</span></button>
         <button class="nav-item" data-tab="cetak"><span class="material-symbols-outlined">print</span><span>Cetak</span></button>
+        <div class="sidebar-ver">7KAIH ${APP_VER}</div>
       </nav>`;
     $$('.nav-item').forEach(btn => { btn.onclick = () => this.switchTab(btn.dataset.tab, btn); });
     $('#btnChangeKelas').onclick = () => this.showProfileModal(true);
