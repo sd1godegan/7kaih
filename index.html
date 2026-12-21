@@ -864,7 +864,7 @@ img,canvas{max-width:100%}
   .form-select,.admin-input{min-height:42px;font-size:.86rem}
 }
 
-/* === 7KAIH v2.28 Polish === */
+/* === 7KAIH v2.29 Polish === */
 .home-status-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:.95rem;margin-bottom:.85rem;box-shadow:var(--shadow-sm)}
 .home-status-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.55rem}
 .home-status-badge{display:inline-flex!important;flex-direction:row!important;align-items:center!important;gap:.3rem;font-size:.74rem;font-weight:700;padding:.28rem .68rem;border-radius:999px;white-space:nowrap;flex-shrink:0;line-height:1.1}
@@ -929,7 +929,7 @@ img,canvas{max-width:100%}
 /* ====================================================================
  *                              CONFIG
  * ==================================================================== */
-const APP_VER = 'v2.28';
+const APP_VER = 'v2.29';
 
 function openAboutModalKaih() {
   const old = document.getElementById('sdgAboutOverlay');
@@ -2287,7 +2287,7 @@ class App {
         b.innerHTML = '<span class="spinner"></span>';
         rkCopyBtn.style.display = 'none';
         try {
-          const r = await this._adminPost('admin_rekap_pemantauan', { tahun, bulanAwal, bulanAkhir, threshold: 2.28 });
+          const r = await this._adminPost('admin_rekap_pemantauan', { tahun, bulanAwal, bulanAkhir, threshold: 2.29 });
           if (!r.ok) return toast(r.error || 'Gagal memuat rekap.', 'error');
           _lastRk = r;
           const cols = [
@@ -3538,6 +3538,77 @@ class DashSekolahTab extends BaseTab {
     }
   }
   async _render(rows, filter) {
+
+    if (this._scope === 'kelas') {
+      const kls = this.app.profile?.kelas || 'Kelas';
+      const perS = Stats.rekapPerSiswa(rows).sort((a, b) => b.rataKes - a.rataKes);
+      const rata = Stats.rataKelas(rows);
+      const norm = Stats.normArr(rata);
+      const totalSiswa = perS.length;
+      const totalTerbiasa = perS.filter(s => Stats.poinTotal(s.rata).persen >= 200 / 3).length;
+      const pctTerbiasa = totalSiswa ? Math.round((totalTerbiasa / totalSiswa) * 100) : 0;
+      const totalMinggu = new Set(rows.map(r => `${r.Tahun}|${r.Bulan}|${r.Minggu_Ke}`)).size;
+      const katRank = KATEGORI.map((k, i) => ({ label: k.label, norm: norm[i] || 0, pct: Math.round(((norm[i] || 0) / 4) * 100) }));
+      const bestKat = katRank.slice().sort((a, b) => b.norm - a.norm)[0];
+      const worstKat = katRank.slice().sort((a, b) => a.norm - b.norm)[0];
+      const top5 = perS.slice(0, 5);
+      const bot5 = perS.slice().reverse().slice(0, 5);
+      resultEl.innerHTML = `
+        <div class="stats-grid">
+          <div class="stat"><div class="num">${totalSiswa}</div><div class="lbl">Siswa Terdata</div></div>
+          <div class="stat pos"><div class="num">${pctTerbiasa}%</div><div class="lbl">Sudah Terbiasa</div></div>
+          <div class="stat"><div class="num sm" style="color:var(--positive)">${esc(bestKat ? bestKat.label : '-')}</div><div class="lbl">Terbaik (${bestKat ? bestKat.pct : 0}%)</div></div>
+          <div class="stat"><div class="num sm" style="color:var(--negative)">${esc(worstKat ? worstKat.label : '-')}</div><div class="lbl">Perhatian (${worstKat ? worstKat.pct : 0}%)</div></div>
+        </div>
+        <div class="info-bar"><span class="material-symbols-outlined">info</span><span>${esc(kls)} · ${esc(periodeText)} · ${totalMinggu} minggu · ${totalTerbiasa}/${totalSiswa} siswa Sudah Terbiasa (${pctTerbiasa}%)</span></div>
+        <details class="collapse"><summary><span class="material-symbols-outlined">bar_chart</span> Grafik 12 Kebiasaan (${esc(kls)})</summary>
+          <div class="collapse-body"><div style="position:relative;height:360px"><canvas id="dsChartKelas"></canvas></div></div>
+        </details>
+        <details class="collapse"><summary><span class="material-symbols-outlined">emoji_events</span> Sorotan Siswa (${esc(kls)})</summary>
+          <div class="collapse-body">
+            <div style="font-size:.78rem;font-weight:800;color:#166534;margin-bottom:.35rem">Top 5 Paling Konsisten</div>
+            <table class="data" style="min-width:0;width:100%;margin-bottom:.75rem"><tbody>${top5.map((s, i) => { const p = Stats.poinTotal(s.rata).persen; return `<tr><td style="width:24px;font-weight:700;color:#64748b">${i + 1}</td><td class="sticky-l" style="position:static;box-shadow:none;background:transparent">${esc(s.nama)}</td><td style="font-weight:700;color:var(--positive);white-space:nowrap;text-align:right">${p}%</td></tr>`; }).join('')}</tbody></table>
+            <div style="font-size:.78rem;font-weight:800;color:#b91c1c;margin-bottom:.35rem">Perlu Pendampingan</div>
+            <table class="data" style="min-width:0;width:100%"><tbody>${bot5.map((s, i) => { const p = Stats.poinTotal(s.rata).persen; return `<tr><td style="width:24px;font-weight:700;color:#64748b">${i + 1}</td><td class="sticky-l" style="position:static;box-shadow:none;background:transparent">${esc(s.nama)}</td><td style="font-weight:700;color:var(--negative);white-space:nowrap;text-align:right">${p}%</td></tr>`; }).join('')}</tbody></table>
+          </div>
+        </details>
+        <details class="collapse"><summary><span class="material-symbols-outlined">table_rows</span> Rekap Per Siswa (${totalSiswa})</summary>
+          <div class="collapse-body">
+            <div class="table-wrap">
+              <table class="data">
+                <thead><tr><th class="sticky-l" style="min-width:130px">Nama Siswa</th><th>Mgg</th>${KATEGORI.map(k => `<th>${esc(k.label)}</th>`).join('')}<th>%</th><th>Predikat</th></tr></thead>
+                <tbody>${perS.map(s => {
+                  const pt = Stats.poinTotal(s.rata);
+                  const st = Stats.status(pt.persen / 100);
+                  return `<tr><td class="sticky-l">${esc(s.nama)}</td><td>${s.jumlah}</td>
+                    ${KATEGORI.map(k => { const v = s.rata[k.key]; const ratio = v / k.max; const cls = ratio >= THRESHOLD.BAIK ? 'skor-baik' : (ratio >= THRESHOLD.CUKUP ? 'skor-cukup' : 'skor-kurang'); const d = k.max === 4 ? v.toFixed(1) : v.toFixed(1); return `<td class="${cls}">${d}</td>`; }).join('')}
+                    <td style="font-weight:700;color:var(--primary)">${pt.persen}%</td>
+                    <td><span class="badge badge-${st.cls}" style="font-size:.7rem;white-space:nowrap">${st.txt}</span></td></tr>`;
+                }).join('')}</tbody>
+              </table>
+            </div>
+          </div>
+        </details>`;
+      await ensureChart();
+      this._charts.forEach(c => { try { c.destroy(); } catch {} });
+      this._charts = [];
+      const ck = $('#dsChartKelas');
+      if (ck && typeof Chart !== 'undefined') {
+        this._charts.push(new Chart(ck, {
+          type: 'bar',
+          data: {
+            labels: KATEGORI.map(k => k.label),
+            datasets: [{ label: 'Capaian (%)', data: norm.map(v => Math.round(((v || 0) / 4) * 100)), backgroundColor: norm.map(v => (v / 4) >= THRESHOLD.BAIK ? '#10B981' : ((v / 4) >= THRESHOLD.CUKUP ? '#F59E0B' : '#F43F5E')), borderRadius: 6 }]
+          },
+          options: {
+            indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: false,
+            plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => `${ctx.parsed.x}%` } } },
+            scales: { x: { beginAtZero: true, max: 100, ticks: { callback: v => `${v}%` } } }
+          }
+        }));
+      }
+      return;
+    }
     const rekap = KELAS.map(kelas => {
       const r = rows.filter(x => x.Kelas === kelas);
       if (!r.length) return { kelas, jumlah: 0, rata: null, norm: null, rataKes: null, persen: null, jmlTerbiasa: 0, pctTerbiasa: 0, minggu: 0 };
