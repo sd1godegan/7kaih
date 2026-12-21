@@ -864,10 +864,34 @@ img,canvas{max-width:100%}
   .form-select,.admin-input{min-height:42px;font-size:.86rem}
 }
 
-/* === 7KAIH v2.22 Polish === */
+/* === 7KAIH v2.27 Polish === */
 .home-status-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:.95rem;margin-bottom:.85rem;box-shadow:var(--shadow-sm)}
 .home-status-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.55rem}
-.home-status-badge{display:inline-flex;align-items:center;gap:.3rem;font-size:.74rem;font-weight:700;padding:.24rem .6rem;border-radius:999px;white-space:nowrap}
+.home-status-badge{display:inline-flex!important;flex-direction:row!important;align-items:center!important;gap:.3rem;font-size:.74rem;font-weight:700;padding:.28rem .68rem;border-radius:999px;white-space:nowrap;flex-shrink:0;line-height:1.1}
+.home-status-badge .material-symbols-outlined{font-size:15px;line-height:1;display:inline-block}
+.home-week-list{display:flex;flex-direction:column;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;background:#fff;margin:.6rem 0 .7rem}
+.home-week-row{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:.75rem;padding:.78rem .85rem;background:#fff;border:none;border-bottom:1px solid #f1f5f9;cursor:pointer;text-align:left!important;width:100%;margin:0;transition:background .12s}
+.home-week-row:last-child{border-bottom:none}
+.home-week-row:active{background:#f8fafc}
+.home-week-row.is-current{background:#f0fdf4;box-shadow:inset 3px 0 0 #166534}
+.home-week-m{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:30px;padding:0 .5rem;border-radius:9px;font-size:.82rem;font-weight:800;letter-spacing:.01em;flex-shrink:0}
+.home-week-m.ok{background:#dcfce7;color:#166534}
+.home-week-m.warn{background:#fef3c7;color:#92400e}
+.home-week-m.due{background:#fee2e2;color:#b91c1c}
+.home-week-m.later{background:#f1f5f9;color:#64748b}
+.home-week-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.home-week-date{font-size:.9rem;font-weight:700;color:#0f172a;line-height:1.25}
+.home-week-note{font-size:.74rem;font-weight:600;color:#64748b;line-height:1.2}
+.home-week-row.is-current .home-week-note{color:#166534}
+.home-week-right{display:inline-flex;align-items:center;gap:.35rem;flex-shrink:0}
+.home-week-status{display:inline-flex;align-items:center;padding:.24rem .62rem;border-radius:999px;font-size:.74rem;font-weight:700;white-space:nowrap;line-height:1.15}
+.home-week-status.ok{background:#dcfce7;color:#166534}
+.home-week-status.warn{background:#fef3c7;color:#92400e}
+.home-week-status.due{background:#fee2e2;color:#b91c1c}
+.home-week-status.later{background:#f1f5f9;color:#64748b}
+.home-week-chev{font-size:18px!important;color:#94a3b8}
+.chip-pekan-tgl{font-size:.58rem;font-weight:600;opacity:.8;white-space:nowrap;line-height:1.1}
+.chip-pekan-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:.4rem}
 .home-status-badge.ok{background:#dcfce7;color:#15803d}
 .home-status-badge.warn{background:#fef3c7;color:#b45309}
 .home-status-badge.empty{background:#fee2e2;color:#b91c1c}
@@ -905,7 +929,7 @@ img,canvas{max-width:100%}
 /* ====================================================================
  *                              CONFIG
  * ==================================================================== */
-const APP_VER = 'v2.22';
+const APP_VER = 'v2.27';
 
 function openAboutModalKaih() {
   const old = document.getElementById('sdgAboutOverlay');
@@ -1001,10 +1025,38 @@ const fmtBulan = idx => BULAN[idx] || '';
 const fmtBulanPendek = idx => BULAN_PENDEK[idx] || '';
 const todayM = () => new Date().getMonth();
 const todayY = () => new Date().getFullYear();
-const detectMinggu = (d = new Date()) => Math.min(5, Math.floor((d.getDate() - 1) / 7) + 1);
+const getWeeksOfMonth = (bulanIdx, tahun) => {
+  const b = Number(bulanIdx), y = Number(tahun);
+  const weeks = [];
+  const lastDay = new Date(y, b + 1, 0).getDate();
+  for (let d = 1; d <= lastDay; d++) {
+    const dt = new Date(y, b, d);
+    if (dt.getDay() === 4) {
+      const mon = new Date(y, b, d - 3);
+      const sun = new Date(y, b, d + 3);
+      const sameMonth = mon.getMonth() === sun.getMonth();
+      const label = sameMonth
+        ? `${mon.getDate()}–${sun.getDate()} ${fmtBulanPendek(mon.getMonth())}`
+        : `${mon.getDate()} ${fmtBulanPendek(mon.getMonth())}–${sun.getDate()} ${fmtBulanPendek(sun.getMonth())}`;
+      weeks.push({ minggu: weeks.length + 1, mon, sun, thu: dt, label });
+    }
+  }
+  return weeks;
+};
+const detectMinggu = (d = new Date()) => {
+  const dow = d.getDay() || 7;
+  const thu = new Date(d.getFullYear(), d.getMonth(), d.getDate() + (4 - dow));
+  const ws = getWeeksOfMonth(thu.getMonth(), thu.getFullYear());
+  const idx = ws.findIndex(w => w.thu.getDate() === thu.getDate());
+  return idx >= 0 ? idx + 1 : 1;
+};
 const getPekanLaluMeta = (refDate = new Date()) => {
   const d = new Date(refDate.getTime() - 7 * 86400000);
-  return { bulan: d.getMonth(), tahun: d.getFullYear(), minggu: Math.min(5, Math.floor((d.getDate() - 1) / 7) + 1) };
+  const dow = d.getDay() || 7;
+  const thu = new Date(d.getFullYear(), d.getMonth(), d.getDate() + (4 - dow));
+  const ws = getWeeksOfMonth(thu.getMonth(), thu.getFullYear());
+  const idx = ws.findIndex(w => w.thu.getDate() === thu.getDate());
+  return { bulan: thu.getMonth(), tahun: thu.getFullYear(), minggu: idx >= 0 ? idx + 1 : 1 };
 };
 const getTahunAjaran = (bulanIdx, tahun) => {
   const y = Number(tahun) || todayY();
@@ -2235,7 +2287,7 @@ class App {
         b.innerHTML = '<span class="spinner"></span>';
         rkCopyBtn.style.display = 'none';
         try {
-          const r = await this._adminPost('admin_rekap_pemantauan', { tahun, bulanAwal, bulanAkhir, threshold: 2.26 });
+          const r = await this._adminPost('admin_rekap_pemantauan', { tahun, bulanAwal, bulanAkhir, threshold: 2.27 });
           if (!r.ok) return toast(r.error || 'Gagal memuat rekap.', 'error');
           _lastRk = r;
           const cols = [
@@ -2512,6 +2564,8 @@ class InputTab extends BaseTab {
     this._guard = new SeqGuard();
     this._cellList = null;
     this._bukaBusy = false;
+    this._openedFromHome = false;
+    this._openingDirect = false;
     this._focusSeq = 0;
   }
   onProfileChange() { this._init = false; this.init(); }
@@ -2558,7 +2612,7 @@ class InputTab extends BaseTab {
             </div>
             <label class="card-label" style="margin-top:1rem">Pekan</label>
             <div class="chip-pekan-row" id="chipPekanRow">
-              ${[1,2,3,4,5].map(n => `<button class="chip-pekan${n === this.selMinggu ? ' active' : ''}${n === autoW ? ' is-current' : ''}" data-minggu="${n}"><span>M${n}</span>${n === autoW ? '<span class="lbl-now">Pekan lalu</span>' : ''}</button>`).join('')}
+              ${this._renderPekanChipsHTML(autoW)}
             </div>
             <button id="btnBukaInput" class="btn btn-primary" style="margin-top:1rem">
               <span class="material-symbols-outlined">edit_square</span> Mulai Input
@@ -2585,19 +2639,17 @@ class InputTab extends BaseTab {
       </div>
       <div id="layer2"></div>`;
     this._bindChips();
-    $('#btnBukaInput').onclick = e => this._buka(e.currentTarget);
+    $('#btnBukaInput').onclick = e => { if (!this._openingDirect) this._openedFromHome = false; this._buka(e.currentTarget); };
     const btnRestore = $('#btnRestoreDraft');
     if (btnRestore) btnRestore.onclick = () => this._restoreLatestDraft();
     this._refreshStatus();
   }
-  _bindChips() {
-    $$('#chipBulanGrid .chip-bulan').forEach(btn => {
-      btn.onclick = () => {
-        this.selBulan = parseInt(btn.dataset.bulan, 10);
-        $$('#chipBulanGrid .chip-bulan').forEach(b => b.classList.toggle('active', b === btn));
-        this._refreshStatus();
-      };
-    });
+  _renderPekanChipsHTML(autoW) {
+    const weeks = getWeeksOfMonth(this.selBulan, this.selTahun);
+    if (this.selMinggu > weeks.length) this.selMinggu = weeks.length;
+    return weeks.map(w => `<button type="button" class="chip-pekan${w.minggu === this.selMinggu ? ' active' : ''}${w.minggu === autoW ? ' is-current' : ''}" data-minggu="${w.minggu}"><span>M${w.minggu}</span><span class="chip-pekan-tgl">${esc(w.label)}</span>${w.minggu === autoW ? '<span class="lbl-now">Pekan lalu</span>' : ''}</button>`).join('');
+  }
+  _bindPekanChips() {
     $$('#chipPekanRow .chip-pekan').forEach(btn => {
       btn.onclick = () => {
         this.selMinggu = parseInt(btn.dataset.minggu, 10);
@@ -2605,6 +2657,34 @@ class InputTab extends BaseTab {
         this._refreshStatus();
       };
     });
+  }
+  _bindChips() {
+    $$('#chipBulanGrid .chip-bulan').forEach(btn => {
+      btn.onclick = () => {
+        this.selBulan = parseInt(btn.dataset.bulan, 10);
+        $$('#chipBulanGrid .chip-bulan').forEach(b => b.classList.toggle('active', b === btn));
+        const plMeta = getPekanLaluMeta();
+        const autoW = (this.selBulan === plMeta.bulan && this.selTahun === plMeta.tahun) ? plMeta.minggu : -1;
+        const row = $('#chipPekanRow');
+        if (row) { row.innerHTML = this._renderPekanChipsHTML(autoW); this._bindPekanChips(); }
+        this._refreshStatus();
+      };
+    });
+    this._bindPekanChips();
+  }
+  openDirectWeek(bulan, tahun, minggu) {
+    this.selBulan = Number(bulan);
+    this.selTahun = Number(tahun);
+    this.selMinggu = Number(minggu);
+    this._openedFromHome = true;
+    this._openingDirect = true;
+    this._init = true;
+    this.render();
+    setTimeout(() => {
+      const btn = $('#btnBukaInput');
+      if (btn && !this._bukaBusy) btn.click();
+      this._openingDirect = false;
+    }, 60);
   }
   async _refreshStatus() {
     const profile = this.app.profile;
@@ -2937,12 +3017,14 @@ class InputTab extends BaseTab {
         <td><button class="btn-icon btn-save-row" style="background:var(--primary-l);color:var(--primary)" title="Simpan baris"><span class="material-symbols-outlined">save</span></button></td>
       </tr>`;
     };
+    const _wkObj = getWeeksOfMonth(this.selBulan, this.selTahun).find(w => w.minggu === Number(minggu));
+    const _backLabel = this._openedFromHome ? 'Kembali ke Home' : 'Kembali';
     this.el.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem;gap:.4rem">
-        <button class="btn btn-ghost btn-sm" id="btnKembali"><span class="material-symbols-outlined" style="font-size:16px">arrow_back</span> Kembali</button>
+        <button class="btn btn-ghost btn-sm" id="btnKembali"><span class="material-symbols-outlined" style="font-size:16px">arrow_back</span> ${_backLabel}</button>
         <div style="text-align:right;min-width:0">
           <div style="font-size:.85rem;font-weight:800;color:var(--primary);white-space:nowrap">${esc(kelas)}</div>
-          <div style="font-size:.68rem;color:var(--muted)">${esc(bulan)} ${esc(tahun)} • Pekan ${esc(minggu)}</div>
+          <div style="font-size:.68rem;color:var(--muted)">${esc(bulan)} ${esc(tahun)} • Pekan ${esc(minggu)}${_wkObj ? ` (${esc(_wkObj.label)})` : ''}</div>
         </div>
       </div>
       <details class="legend">
@@ -2993,7 +3075,17 @@ class InputTab extends BaseTab {
         <span class="material-symbols-outlined">cloud_upload</span> SIMPAN SEMUA DATA
       </button>`;
     this._cellList = Array.from(this.el.querySelectorAll('.table-wrap .input-cell'));
-    $('#btnKembali').onclick = () => { this._init = false; this.init(); };
+    $('#btnKembali').onclick = () => {
+      const fromHome = this._openedFromHome;
+      this._openedFromHome = false;
+      this._init = false;
+      if (fromHome) {
+        const homeBtn = $('[data-tab="home"]');
+        if (homeBtn) homeBtn.click();
+        return;
+      }
+      this.init();
+    };
     this._attachInput(tahun, bulan, minggu, kelas);
   }
   _attachInput(tahun, bulan, minggu, kelas) {
@@ -3233,49 +3325,83 @@ class DashKelasTab extends BaseTab {
     if (totalSiswa > 0 && jmlSudah >= totalSiswa) { badgeCls = 'ok'; badgeTxt = 'Sudah lengkap'; badgeIcon = 'check_circle'; }
     else if (jmlSudah > 0) { badgeCls = 'warn'; badgeTxt = 'Sebagian terisi'; badgeIcon = 'pending'; }
 
+    const weeksInMonth = getWeeksOfMonth(filter.bulanAwalIdx ?? this.selBulan, filter.tahunAwal);
+    const totalPekanBulan = weeksInMonth.length;
+    const nowTs = Date.now();
+    const mingguCards = weeksInMonth.map(w => {
+      const m = w.minggu;
+      const logsM = rows.filter(r => String(r.Minggu_Ke) === String(m));
+      const nisM = new Set(logsM.map(r => String(r.NIS)));
+      const jmlM = siswaKelas.length ? siswaKelas.filter(s => nisM.has(String(s.NIS))).length : nisM.size;
+      const kurangM = totalSiswa ? Math.max(0, totalSiswa - jmlM) : 0;
+      const isPast = w.sun.getTime() < nowTs;
+      let cls = isPast ? 'due' : 'later';
+      let badge = isPast ? 'Belum' : 'Mendatang';
+      if (totalSiswa > 0 && jmlM >= totalSiswa) {
+        cls = 'ok'; badge = 'Lengkap';
+      } else if (jmlM > 0) {
+        cls = 'warn'; badge = totalSiswa ? `${jmlM}/${totalSiswa} · Kurang ${kurangM}` : `${jmlM} terisi`;
+      }
+      const isCurr = m === mAktif;
+      const note = isCurr ? 'Pekan lalu' : (totalSiswa > 0 && jmlM >= totalSiswa ? `${jmlM}/${totalSiswa} siswa` : (jmlM > 0 && totalSiswa ? `${totalSiswa - jmlM} belum mengumpulkan` : (isPast ? 'Belum ada input' : 'Belum berjalan')));
+      return `<button type="button" class="home-week-row${isCurr ? ' is-current' : ''}" data-go-minggu="${m}">
+        <span class="home-week-m ${cls}">M${m}</span>
+        <span class="home-week-info">
+          <span class="home-week-date">${esc(w.label)}</span>
+          <span class="home-week-note">${note}</span>
+        </span>
+        <span class="home-week-right">
+          <span class="home-week-status ${cls}">${badge}</span>
+          <span class="material-symbols-outlined home-week-chev">chevron_right</span>
+        </span>
+      </button>`;
+    }).join('');
+
     const statusCard = `
       <div class="home-status-card">
         <div class="home-status-head">
           <div>
             <div style="font-size:.94rem;font-weight:800;color:var(--text)">Pekan Lalu (M${mAktif})</div>
-            <div style="font-size:.75rem;color:var(--muted)">${esc(bulanLabel)} · ${jumlahMingguBulan}/4 pekan terisi</div>
+            <div style="font-size:.75rem;color:var(--muted)">${esc(bulanLabel)} · ${jumlahMingguBulan}/${totalPekanBulan} pekan terisi</div>
           </div>
-          <span class="home-status-badge ${badgeCls}"><span class="material-symbols-outlined" style="font-size:15px">${badgeIcon}</span>${badgeTxt}</span>
+          <span class="home-status-badge ${badgeCls}"><span class="material-symbols-outlined">${badgeIcon}</span><span>${badgeTxt}</span></span>
         </div>
         <div class="home-progress-row">
           <span>Input Pekan M${mAktif}</span>
           <strong>${jmlSudah}/${totalSiswa || jmlSudah} siswa (${pctPekan}%)</strong>
         </div>
         <div class="home-prog-bar"><div class="home-prog-fill" style="width:${pctPekan}%"></div></div>
-        ${missing.length ? `
-          <div class="home-missing-box">
-            <div style="font-size:.78rem;font-weight:700;color:#991b1b">Belum mengumpulkan (${missing.length} siswa):</div>
-            <div class="home-missing-chips">${missing.slice(0, 10).map(s => `<span class="home-missing-chip">${esc(s.Nama_Siswa)}</span>`).join('')}${missing.length > 10 ? `<span class="home-missing-chip">+${missing.length - 10} lainnya</span>` : ''}</div>
-            <button type="button" class="btn btn-primary" id="btnGoInputPekan" style="min-height:42px">
-              <span class="material-symbols-outlined">edit_square</span> Input Pekan M${mAktif} Sekarang
-            </button>
-          </div>
-        ` : `<div style="font-size:.8rem;color:#15803d;font-weight:600;padding-top:.2rem">Semua siswa sudah tercatat pada Pekan M${mAktif}.</div>`}
+        <div class="home-week-list">${mingguCards}</div>
+        <div style="font-size:.75rem;color:#64748b;margin:-.15rem 0 .65rem;text-align:center">Ketuk pekan untuk membuka daftar siswa.</div>
+        <button type="button" class="btn btn-primary" id="btnGoInputPekan" style="min-height:42px;width:100%">
+          <span class="material-symbols-outlined">edit_square</span> ${missing.length ? `Input Pekan M${mAktif} Sekarang` : `Cek Input Pekan M${mAktif}`}
+        </button>
       </div>`;
 
     if (!rows.length) {
       resultEl.innerHTML = statusCard + `<div class="empty"><span class="material-symbols-outlined">inbox</span><p>Belum ada catatan kebiasaan pada ${esc(bulanLabel)}.</p></div>`;
+      const goToInput = (m) => {
+        const navBtn = $('[data-tab="input"]'); if (navBtn) navBtn.click();
+        const inpTab = this.app.tabs && this.app.tabs.input;
+        if (inpTab && inpTab.openDirectWeek) inpTab.openDirectWeek(this.selBulan, this.selTahun, m || mAktif);
+      };
       const goBtn = $('#btnGoInputPekan');
-      if (goBtn) goBtn.onclick = () => { const t = $('[data-tab="input"]'); if (t) t.click(); };
+      if (goBtn) goBtn.onclick = () => goToInput(mAktif);
+      resultEl.querySelectorAll('[data-go-minggu]').forEach(el => { el.onclick = () => goToInput(el.dataset.goMinggu); });
       return;
     }
 
     const perS = Stats.rekapPerSiswa(rows).sort((a, b) => b.rataKes - a.rataKes);
     const rataKelas = Stats.rataKelas(rows);
     const normKelas = Stats.normArr(rataKelas);
-    const kategoriRank = KATEGORI.map((k, i) => ({ label: k.label, val: rataKelas[k.key], max: k.max, norm: normKelas[i], pct: Math.round((normKelas[i] || 0) * 100) }));
+    const kategoriRank = KATEGORI.map((k, i) => ({ label: k.label, val: rataKelas[k.key], max: k.max, norm: normKelas[i], pct: Math.round(((normKelas[i] || 0) / 4) * 100) }));
     const top3 = kategoriRank.slice().sort((a, b) => b.norm - a.norm).slice(0, 3);
     const bot3 = kategoriRank.slice().sort((a, b) => a.norm - b.norm).slice(0, 3);
     const bestPct = top3[0] ? top3[0].pct : 0;
 
     resultEl.innerHTML = statusCard + `
       <div class="stats-grid">
-        <div class="stat"><div class="num">${jumlahMingguBulan}/4</div><div class="lbl">Pekan Terisi</div></div>
+        <div class="stat"><div class="num">${jumlahMingguBulan}/${totalPekanBulan}</div><div class="lbl">Pekan Terisi</div></div>
         <div class="stat pos"><div class="num">${Stats.poinTotal(rataKelas).persen}%</div><div class="lbl">${esc(Stats.status(Stats.poinTotal(rataKelas).persen / 100).txt)}</div></div>
         <div class="stat"><div class="num sm" style="color:var(--positive)">${esc(top3[0] ? top3[0].label : '-')}</div><div class="lbl">Terbaik (${bestPct}%)</div></div>
         <div class="stat"><div class="num sm" style="color:var(--negative)">${esc(bot3[0] ? bot3[0].label : '-')}</div><div class="lbl">Perlu Perhatian</div></div>
@@ -3297,8 +3423,14 @@ class DashKelasTab extends BaseTab {
         <div class="collapse-body"><div style="position:relative;height:360px"><canvas id="dkChart"></canvas></div></div>
       </details>`;
 
+    const goToInput = (m) => {
+      const navBtn = $('[data-tab="input"]'); if (navBtn) navBtn.click();
+      const inpTab = this.app.tabs && this.app.tabs.input;
+      if (inpTab && inpTab.openDirectWeek) inpTab.openDirectWeek(this.selBulan, this.selTahun, m || mAktif);
+    };
     const goBtn = $('#btnGoInputPekan');
-    if (goBtn) goBtn.onclick = () => { const t = $('[data-tab="input"]'); if (t) t.click(); };
+    if (goBtn) goBtn.onclick = () => goToInput(mAktif);
+    resultEl.querySelectorAll('[data-go-minggu]').forEach(el => { el.onclick = () => goToInput(el.dataset.goMinggu); });
 
     // Keep chart lazy-rendered inside collapsible summary
     const detailsEl = resultEl.querySelector('details.collapse');
