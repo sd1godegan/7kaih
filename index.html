@@ -864,24 +864,32 @@ img,canvas{max-width:100%}
   .form-select,.admin-input{min-height:42px;font-size:.86rem}
 }
 
-/* ========== CUSTOM SELECT PICKER (7KAIH v2.19 — ZERO NATIVE ANDROID POPUP) ========== */
-.ks-trigger{display:flex;align-items:center;justify-content:space-between;gap:.45rem;width:100%;min-width:0;min-height:42px;padding:.55rem .7rem;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a;font-size:.86rem;font-weight:600;cursor:pointer;text-align:left;box-sizing:border-box;transition:border-color .15s,box-shadow .15s}
-.ks-trigger:hover,.ks-trigger:focus{border-color:#166534;box-shadow:0 0 0 3px rgba(22,101,52,.12);outline:none}
-.ks-trigger .ks-lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.ks-trigger .material-symbols-outlined{font-size:18px;color:#166534;flex-shrink:0}
-.ks-bd{position:fixed;inset:0;z-index:10040;background:rgba(15,23,42,.5);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;padding:0}
-@media(min-width:600px){.ks-bd{align-items:center;padding:16px}}
-.ks-sheet{width:100%;max-width:420px;max-height:76vh;background:#fff;border-radius:18px 18px 0 0;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 -12px 40px rgba(15,23,42,.22)}
-@media(min-width:600px){.ks-sheet{border-radius:18px;box-shadow:0 24px 60px rgba(15,23,42,.28)}}
-.ks-hdr{background:linear-gradient(135deg,#14532d,#166534);color:#fff;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #eab308}
-.ks-hdr strong{font-size:.92rem}
-.ks-close{background:rgba(255,255,255,.16);border:none;color:#fff;width:30px;height:30px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.ks-opts{overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:4px;-webkit-overflow-scrolling:touch}
-.ks-opt{flex:none;width:100%;padding:11px 12px;border:1px solid transparent;border-radius:10px;background:#fff;color:#0f172a;font-size:.88rem;font-weight:600;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.ks-opt:hover{background:#f0fdf4}
-.ks-opt.sel{background:#dcfce7;color:#14532d;border-color:#86efac}
-.ks-opt .material-symbols-outlined{font-size:18px;color:#166534}
-.ks-hidden-sel{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important}
+/* === 7KAIH v2.22 Polish === */
+.home-status-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:.95rem;margin-bottom:.85rem;box-shadow:var(--shadow-sm)}
+.home-status-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.55rem}
+.home-status-badge{display:inline-flex;align-items:center;gap:.3rem;font-size:.74rem;font-weight:700;padding:.24rem .6rem;border-radius:999px;white-space:nowrap}
+.home-status-badge.ok{background:#dcfce7;color:#15803d}
+.home-status-badge.warn{background:#fef3c7;color:#b45309}
+.home-status-badge.empty{background:#fee2e2;color:#b91c1c}
+.home-progress-row{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-bottom:.3rem}
+.home-prog-bar{height:8px;border-radius:999px;background:#e2e8f0;overflow:hidden;margin-bottom:.65rem}
+.home-prog-fill{height:100%;border-radius:999px;background:var(--primary);transition:width .25s}
+.home-missing-box{border-top:1px solid var(--border);padding-top:.65rem;margin-top:.55rem}
+.home-missing-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.45rem 0 .6rem}
+.home-missing-chip{font-size:.74rem;background:#fef2f2;color:#991b1b;border:1px solid #fecaca;padding:.22rem .55rem;border-radius:999px;font-weight:600}
+.th-skala{display:block;font-size:.6rem;font-weight:600;color:var(--muted);margin-top:1px;letter-spacing:0}
+.row-prog{display:inline-block;font-size:.62rem;font-weight:700;padding:.1rem .4rem;border-radius:999px;margin-top:2px}
+.row-prog.ok{background:#dcfce7;color:#15803d}
+.row-prog.part{background:#fef3c7;color:#b45309}
+.row-prog.empty{background:#f1f5f9;color:#64748b}
+.ds-scope-toggle{display:grid;grid-template-columns:1fr 1fr;gap:.35rem;background:#f1f5f9;padding:.28rem;border-radius:12px;margin-bottom:.7rem}
+.ds-scope-btn{border:none;background:transparent;border-radius:9px;padding:.45rem .6rem;font-size:.8rem;font-weight:700;color:#475569;cursor:pointer;min-height:36px}
+.ds-scope-btn.active{background:var(--primary);color:#fff;box-shadow:0 2px 6px rgba(22,101,52,.22)}
+.preset-grid-compact{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.65rem}
+.preset-grid-compact .preset-btn{flex:1 1 calc(33.33% - .35rem);min-width:86px;padding:.52rem .4rem;font-size:.8rem;min-height:40px;justify-content:center}
+.periode-head-row{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.4rem}
+.periode-head-pill{font-size:.73rem;font-weight:700;color:#166534;background:#dcfce7;padding:.2rem .55rem;border-radius:999px;white-space:nowrap}
+#btnSubmitBatch{margin-bottom:1.1rem}
 </style>
 </head>
 <body>
@@ -897,7 +905,7 @@ img,canvas{max-width:100%}
 /* ====================================================================
  *                              CONFIG
  * ==================================================================== */
-const APP_VER = 'v2.19';
+const APP_VER = 'v2.22';
 
 function openAboutModalKaih() {
   const old = document.getElementById('sdgAboutOverlay');
@@ -994,6 +1002,10 @@ const fmtBulanPendek = idx => BULAN_PENDEK[idx] || '';
 const todayM = () => new Date().getMonth();
 const todayY = () => new Date().getFullYear();
 const detectMinggu = (d = new Date()) => Math.min(5, Math.floor((d.getDate() - 1) / 7) + 1);
+const getPekanLaluMeta = (refDate = new Date()) => {
+  const d = new Date(refDate.getTime() - 7 * 86400000);
+  return { bulan: d.getMonth(), tahun: d.getFullYear(), minggu: Math.min(5, Math.floor((d.getDate() - 1) / 7) + 1) };
+};
 const getTahunAjaran = (bulanIdx, tahun) => {
   const y = Number(tahun) || todayY();
   const b = Number(bulanIdx);
@@ -1608,7 +1620,7 @@ const PrintEngine = {
       const k = KATEGORI[i];
       const val = rata[k.key];
       const ratio = norm[i] / 4;
-      const disp = k.max === 4 ? val.toFixed(2) : `${val.toFixed(1)}/${k.max}`;
+      const disp = k.max === 4 ? `${val.toFixed(2)}/4` : `${val.toFixed(1)}/${k.max}`;
       const st = Stats.status(ratio);
       const tb = Stats.terbiasa(ratio);
       rows += `<tr><td class="l">${esc(k.label)}</td><td class="c">${disp}</td><td class="c"><span class="badge badge-${st.cls}">${st.txt}</span></td><td class="c"><span class="badge badge-${tb.cls}">${tb.txt}</span></td></tr>`;
@@ -1621,7 +1633,9 @@ const PrintEngine = {
   },
   ttd(opts) {
     const now = new Date();
-    const tgl = `${now.getDate()} ${fmtBulan(now.getMonth())} ${now.getFullYear()}`;
+    const tgl = (PrintEngine._customTgl && String(PrintEngine._customTgl).trim())
+      ? String(PrintEngine._customTgl).trim()
+      : `${now.getDate()} ${fmtBulan(now.getMonth())} ${now.getFullYear()}`;
     const buildCell = (label, nama, nip, withTgl, withSpacer) => {
       let s = '';
       if (withTgl) s += `<div class="tanggal">Godegan, ${tgl}</div>`;
@@ -1638,7 +1652,7 @@ const PrintEngine = {
         <td style="width:50%;">${buildCell(opts.label, opts.nama, opts.nip, true, false)}</td>
       </tr></table></div>`;
     }
-    const kiri = buildCell(opts.kiriLabel, opts.kiriNama, opts.kiriNip, false, opts.kiriPakaiSpacer !== false);
+    const kiri = buildCell(opts.kiriLabel, opts.kiriNama, opts.kiriNip, false, true);
     const kanan = buildCell(opts.kananLabel, opts.kananNama, opts.kananNip, true, false);
     return `<div class="cetak-ttd"><table><tr><td>${kiri}</td><td>${kanan}</td></tr></table></div>`;
   },
@@ -1747,7 +1761,7 @@ const PrintEngine = {
       ${PrintEngine.kop(opts.identitas)}
       <h2 class="cetak-judul">LAPORAN KEBIASAAN ANAK</h2>
       <p class="cetak-sub">Periode ${periodeText}</p>
-      ${PrintEngine.identTable([['Nama Siswa', siswa.Nama_Siswa], ['Kelas', siswa.Kelas], ['NIS', siswa.NIS], ['Periode', periodeText]])}
+      ${PrintEngine.identTable([['Nama Siswa', siswa.Nama_Siswa], ['Kelas', siswa.Kelas], ['NIS', siswa.NIS], ['Periode', periodeText], ['Jumlah Pekan', `${logPeriode.length} pekan tercatat`]])}
       ${(() => {
         const pt = Stats.poinTotal(rata);
         const st = Stats.status(pt.persen / 100);
@@ -1872,7 +1886,7 @@ const PrintEngine = {
       <div class="preview-toolbar no-print">
         <div class="title">
           <span class="material-symbols-outlined" style="color:var(--primary)">visibility</span>
-          <span>Preview — ${esc(opts.title)}</span>
+          <span>Preview ${esc(opts.title)}</span>
         </div>
         <div class="actions">
           <button class="btn btn-ghost btn-sm" id="btnPreviewClose"><span class="material-symbols-outlined" style="font-size:18px">close</span> Tutup</button>
@@ -2110,6 +2124,9 @@ class App {
           <h4><span class="material-symbols-outlined" style="font-size:17px">groups</span> Ringkasan Siswa per Kelas</h4>
           <div class="admin-grid">${pills}</div>
           <div style="margin-top:.6rem;display:flex;justify-content:flex-end">
+            <button class="btn btn-ghost" id="admBackupBtn" style="width:auto;min-height:38px;padding:.45rem .85rem;font-size:.82rem;margin-right:.45rem">
+              <span class="material-symbols-outlined" style="font-size:17px">backup</span> Backup Data
+            </button>
             <button class="btn btn-ghost" id="admSyncBtn" style="width:auto;min-height:38px;padding:.45rem .85rem;font-size:.82rem">
               <span class="material-symbols-outlined" style="font-size:17px">sync</span> Sync Cache
             </button>
@@ -2161,6 +2178,18 @@ class App {
         </div>`;
 
       card.querySelector('#admLogoutBtn').onclick = () => { this._adminToken = ''; modal.classList.remove('show'); if (typeof toast === 'function') toast('Sesi Admin telah keluar.', 'info'); };
+
+      card.querySelector('#admBackupBtn').onclick = async (e) => {
+        if (this._adminBusy) return;
+        const b = e.currentTarget;
+        this._adminBusy = true; b.disabled = true;
+        try {
+          const r = await this._adminPost('admin_backup');
+          if (!r.ok) return toast(r.error || 'Gagal membuat backup.', 'error');
+          toast(r.message || ('Backup dibuat: ' + (r.sheet_name || '')), 'success');
+        } catch (err) { toast(err.message || 'Gagal membuat backup.', 'error'); }
+        finally { this._adminBusy = false; b.disabled = false; }
+      };
 
       card.querySelector('#admSyncBtn').onclick = async (e) => {
         if (this._adminBusy) return;
@@ -2475,9 +2504,10 @@ class InputTab extends BaseTab {
   constructor(el, app) {
     super(el, app);
     this.riwayat = [];
-    this.selBulan = todayM();
-    this.selTahun = todayY();
-    this.selMinggu = detectMinggu();
+    const pl = getPekanLaluMeta();
+    this.selBulan = pl.bulan;
+    this.selTahun = pl.tahun;
+    this.selMinggu = pl.minggu;
     this._saving = false;
     this._guard = new SeqGuard();
     this._cellList = null;
@@ -2508,7 +2538,8 @@ class InputTab extends BaseTab {
       $('#btnPickKelas').onclick = () => this.app.showProfileModal(true);
       return;
     }
-    const autoW = detectMinggu();
+    const plMeta = getPekanLaluMeta();
+    const autoW = (this.selBulan === plMeta.bulan && this.selTahun === plMeta.tahun) ? plMeta.minggu : -1;
     const drafts = Draft.list();
     this.el.innerHTML = `
       <h2 class="section-title"><span class="material-symbols-outlined">edit_note</span> Input Jurnal — ${esc(profile.kelas)}</h2>
@@ -2527,7 +2558,7 @@ class InputTab extends BaseTab {
             </div>
             <label class="card-label" style="margin-top:1rem">Pekan</label>
             <div class="chip-pekan-row" id="chipPekanRow">
-              ${[1,2,3,4,5].map(n => `<button class="chip-pekan${n === this.selMinggu ? ' active' : ''}${n === autoW ? ' is-current' : ''}" data-minggu="${n}"><span>M${n}</span>${n === autoW ? '<span class="lbl-now">Minggu ini</span>' : ''}</button>`).join('')}
+              ${[1,2,3,4,5].map(n => `<button class="chip-pekan${n === this.selMinggu ? ' active' : ''}${n === autoW ? ' is-current' : ''}" data-minggu="${n}"><span>M${n}</span>${n === autoW ? '<span class="lbl-now">Pekan lalu</span>' : ''}</button>`).join('')}
             </div>
             <button id="btnBukaInput" class="btn btn-primary" style="margin-top:1rem">
               <span class="material-symbols-outlined">edit_square</span> Mulai Input
@@ -2642,7 +2673,7 @@ class InputTab extends BaseTab {
       fillCls = 'ok';
     } else {
       iconCls = 'info'; iconName = 'pending';
-      title = 'Sebagian terisi'; sub = `${terisi} dari ${totalSiswa} siswa`;
+      title = `Bulan ${fmtBulan(this.selBulan)}`; sub = `${terisi} dari ${totalSiswa} siswa sudah mengisi`;
       fillCls = 'warn';
     }
 
@@ -2889,7 +2920,7 @@ class InputTab extends BaseTab {
       return `<tr data-nis="${escAttr(siswa.NIS)}">
         <td class="sticky-l">
           <div style="font-weight:700;font-size:.78rem">${esc(siswa.Nama_Siswa)}</div>
-          <div style="font-size:.62rem;color:var(--muted)">NIS: ${esc(siswa.NIS)}</div>
+          <div class="row-prog ${(() => { const keys=['Skor_Bangun','Skor_Subuh','Skor_Dzuhur','Skor_Ashar','Skor_Maghrib','Skor_Isya','Skor_Mengaji','Skor_Olahraga','Skor_Makan','Skor_Belajar','Skor_Sosial','Skor_Tidur']; const n=keys.filter(k=>cv(k)!=='').length; return n===12?'ok':(n>0?'part':'empty'); })()}">${(() => { const keys=['Skor_Bangun','Skor_Subuh','Skor_Dzuhur','Skor_Ashar','Skor_Maghrib','Skor_Isya','Skor_Mengaji','Skor_Olahraga','Skor_Makan','Skor_Belajar','Skor_Sosial','Skor_Tidur']; const n=keys.filter(k=>cv(k)!=='').length; return n===12?'Lengkap':(n>0?(n+'/12'):'Kosong'); })()}</div>
         </td>
         <td><input class="input-cell" data-key="Skor_Bangun" value="${cv('Skor_Bangun')}" type="text" inputmode="numeric" maxlength="1" autocomplete="off"></td>
         <td><input class="input-cell salat" data-key="Skor_Subuh" value="${cv('Skor_Subuh')}" type="text" inputmode="numeric" maxlength="1" autocomplete="off"></td>
@@ -2939,19 +2970,19 @@ class InputTab extends BaseTab {
         <table class="data">
           <thead>
             <tr>
-              <th class="sticky-l" style="min-width:150px">Nama Siswa</th>
-              <th>Bangun</th>
-              <th style="color:var(--primary)">Subuh</th>
-              <th style="color:var(--primary)">Dzuhur</th>
-              <th style="color:var(--primary)">Ashar</th>
-              <th style="color:var(--primary)">Maghrib</th>
-              <th style="color:var(--primary)">Isya</th>
-              <th style="color:var(--primary)">Sunah</th>
-              <th>Olahraga</th>
-              <th>Makan</th>
-              <th>Belajar</th>
-              <th>Sosial</th>
-              <th>Tidur</th>
+              <th class="sticky-l" style="min-width:146px">Nama Siswa</th>
+              <th>Bangun<span class="th-skala">1–4</span></th>
+              <th style="color:var(--primary)">Subuh<span class="th-skala">0–7</span></th>
+              <th style="color:var(--primary)">Dzuhur<span class="th-skala">0–7</span></th>
+              <th style="color:var(--primary)">Ashar<span class="th-skala">0–7</span></th>
+              <th style="color:var(--primary)">Maghrib<span class="th-skala">0–7</span></th>
+              <th style="color:var(--primary)">Isya<span class="th-skala">0–7</span></th>
+              <th style="color:var(--primary)">Sunah<span class="th-skala">1–4</span></th>
+              <th>Olahraga<span class="th-skala">1–4</span></th>
+              <th>Makan<span class="th-skala">1–4</span></th>
+              <th>Belajar<span class="th-skala">1–4</span></th>
+              <th>Sosial<span class="th-skala">1–4</span></th>
+              <th>Tidur<span class="th-skala">1–4</span></th>
               <th>Aksi</th>
             </tr>
           </thead>
@@ -2968,6 +2999,16 @@ class InputTab extends BaseTab {
   _attachInput(tahun, bulan, minggu, kelas) {
     const tbody = this.el.querySelector('.table-wrap tbody');
     if (!tbody) return;
+    tbody.addEventListener('input', (ev) => {
+      const tr = ev.target && ev.target.closest('tr');
+      if (!tr) return;
+      const badge = tr.querySelector('.row-prog');
+      if (!badge) return;
+      const inps = tr.querySelectorAll('.input-cell');
+      let filled = 0; inps.forEach(i => { if (String(i.value).trim() !== '') filled++; });
+      badge.className = 'row-prog ' + (filled === inps.length ? 'ok' : (filled > 0 ? 'part' : 'empty'));
+      badge.textContent = filled === inps.length ? 'Lengkap' : (filled > 0 ? (filled + '/' + inps.length) : 'Kosong');
+    });
     tbody.addEventListener('input', e => {
       const inp = e.target;
       if (!inp.classList || !inp.classList.contains('input-cell')) return;
@@ -3113,8 +3154,10 @@ class DashKelasTab extends BaseTab {
   constructor(el, app) {
     super(el, app);
     this._charts = [];
-    this.selBulan = todayM();
-    this.selMinggu = 'Semua';
+    const pl = getPekanLaluMeta();
+    this.selBulan = pl.bulan;
+    this.selTahun = pl.tahun;
+    this.selMinggu = pl.minggu;
     this._hasData = false;
     this._guard = new SeqGuard();
   }
@@ -3122,56 +3165,39 @@ class DashKelasTab extends BaseTab {
   render() {
     const profile = this.app.profile;
     if (!profile) {
-      this.el.innerHTML = `<div class="empty"><span class="material-symbols-outlined">bar_chart</span><p>Pilih kelas dulu.</p><button class="btn btn-primary" style="max-width:200px" id="btnPickKelas">Pilih Kelas</button></div>`;
+      this.el.innerHTML = `<div class="empty"><span class="material-symbols-outlined">home</span><p>Pilih kelas dulu.</p><button class="btn btn-primary" style="max-width:200px" id="btnPickKelas">Pilih Kelas</button></div>`;
       $('#btnPickKelas').onclick = () => this.app.showProfileModal(true);
       return;
     }
+    const pl = getPekanLaluMeta();
+    this.selBulan = pl.bulan;
+    this.selTahun = pl.tahun;
+    this.selMinggu = pl.minggu;
     this.el.innerHTML = `
-      <h2 class="section-title"><span class="material-symbols-outlined">bar_chart</span> Dashboard — ${esc(profile.kelas)}</h2>
-      <div class="card" style="padding:.85rem">
-        <div class="dk-filter-grid">
-          <div class="form-group" style="margin:0;min-width:0">
-            <label>Bulan</label>
-            <select id="dkBulan" class="form-select">${BULAN.map((b, i) => `<option value="${i}"${i === this.selBulan ? ' selected' : ''}>${esc(b)}</option>`).join('')}</select>
-          </div>
-          <div class="form-group" style="margin:0;min-width:0">
-            <label>Pekan</label>
-            <select id="dkMinggu" class="form-select">
-              <option value="Semua">Semua</option>
-              ${[1,2,3,4,5].map(n => `<option value="${n}"${String(this.selMinggu) === String(n) ? ' selected' : ''}>M${n}</option>`).join('')}
-            </select>
-          </div>
-          <button id="btnLoadDk" class="btn btn-primary" style="min-width:52px;padding:.6rem">
-            <span class="material-symbols-outlined">search</span>
-          </button>
-        </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.65rem">
+        <h2 class="section-title" style="margin:0"><span class="material-symbols-outlined">home</span> Beranda — ${esc(profile.kelas)}</h2>
+        <button type="button" class="btn btn-ghost" id="btnRefreshDk" style="width:auto;min-height:36px;padding:.35rem .65rem;font-size:.78rem"><span class="material-symbols-outlined" style="font-size:17px">refresh</span> Muat</button>
       </div>
       <div id="dkResult"></div>`;
-    $('#btnLoadDk').onclick = () => this.guarded(() => this._load());
-    if (!this._hasData) this.guarded(() => this._load());
+    $('#btnRefreshDk').onclick = () => this.guarded(() => this._load(true));
+    this.guarded(() => this._load(false));
   }
-  async _load() {
+  async _load(force) {
     const profile = this.app.profile;
     if (!profile) return;
-    const btn = $('#btnLoadDk');
-    if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>'; }
-    const bulan = parseInt($('#dkBulan').value, 10);
-    const minggu = $('#dkMinggu').value;
-    this.selBulan = bulan;
-    this.selMinggu = minggu;
     const f = {
-      tahunAwal: String(todayY()),
-      tahunAkhir: String(todayY()),
-      bulanAwal: fmtBulan(bulan),
-      bulanAkhir: fmtBulan(bulan),
+      tahunAwal: String(this.selTahun),
+      tahunAkhir: String(this.selTahun),
+      bulanAwal: fmtBulan(this.selBulan),
+      bulanAkhir: fmtBulan(this.selBulan),
       kelas: profile.kelas
     };
-    if (minggu !== 'Semua') f.minggu = minggu;
     const resultEl = $('#dkResult');
-    resultEl.innerHTML = `<div class="skel-card"><div class="skel skel-line" style="width:50%"></div><div class="skel" style="height:200px;border-radius:10px;margin-top:.6rem"></div></div>`;
+    if (!resultEl) return;
+    resultEl.innerHTML = `<div class="skel-card"><div class="skel skel-line" style="width:55%"></div><div class="skel" style="height:120px;border-radius:10px;margin-top:.6rem"></div></div>`;
     const seq = this._guard.next();
     try {
-      let logs = LogsCache.read(f);
+      let logs = force ? null : LogsCache.read(f);
       if (!logs) {
         const res = await Api.logs(f);
         if (!this._guard.isCurrent(seq)) return;
@@ -3180,114 +3206,133 @@ class DashKelasTab extends BaseTab {
       }
       if (!this._guard.isCurrent(seq)) return;
       logs = Stats.dedup(logs);
-      if (!logs.length) {
-        this._hasData = false;
-        resultEl.innerHTML = `<div class="empty"><span class="material-symbols-outlined">inbox</span><p>Belum ada data untuk filter ini.</p></div>`;
-        return;
-      }
-      this._hasData = true;
+      this._hasData = logs.length > 0;
       await this._render(logs, f);
     } catch (e) {
       if (!this._guard.isCurrent(seq)) return;
       if (e.message !== 'Unauthorized') resultEl.innerHTML = `<div class="empty"><span class="material-symbols-outlined">cloud_off</span><p>Gagal: ${esc(e.message)}</p></div>`;
-    } finally {
-      if (btn) { btn.disabled = false; btn.innerHTML = '<span class="material-symbols-outlined">search</span>'; }
     }
   }
   async _render(rows, filter) {
+    const profile = this.app.profile;
+    const resultEl = $('#dkResult');
+    const master = (this.app.boot && Array.isArray(this.app.boot.master)) ? this.app.boot.master : [];
+    const siswaKelas = master.filter(s => String(s.Kelas) === String(profile.kelas));
+    const totalSiswa = siswaKelas.length;
+    const bulanLabel = `${filter.bulanAwal} ${filter.tahunAwal}`;
+    const mAktif = this.selMinggu;
+    const logsPekan = rows.filter(r => String(r.Minggu_Ke) === String(mAktif));
+    const nisSudah = new Set(logsPekan.map(r => String(r.NIS)));
+    const jmlSudah = siswaKelas.length ? siswaKelas.filter(s => nisSudah.has(String(s.NIS))).length : nisSudah.size;
+    const missing = siswaKelas.filter(s => !nisSudah.has(String(s.NIS)))
+      .sort((a, b) => String(a.Nama_Siswa).localeCompare(String(b.Nama_Siswa)));
+    const jumlahMingguBulan = new Set(rows.map(r => `${r.Tahun}|${r.Bulan}|${r.Minggu_Ke}`)).size;
+    const pctPekan = totalSiswa ? Math.round((jmlSudah / totalSiswa) * 100) : 0;
+
+    let badgeCls = 'empty', badgeTxt = 'Belum diinput', badgeIcon = 'hourglass_empty';
+    if (totalSiswa > 0 && jmlSudah >= totalSiswa) { badgeCls = 'ok'; badgeTxt = 'Sudah lengkap'; badgeIcon = 'check_circle'; }
+    else if (jmlSudah > 0) { badgeCls = 'warn'; badgeTxt = 'Sebagian terisi'; badgeIcon = 'pending'; }
+
+    const statusCard = `
+      <div class="home-status-card">
+        <div class="home-status-head">
+          <div>
+            <div style="font-size:.94rem;font-weight:800;color:var(--text)">Pekan Lalu (M${mAktif})</div>
+            <div style="font-size:.75rem;color:var(--muted)">${esc(bulanLabel)} · ${jumlahMingguBulan}/4 pekan terisi</div>
+          </div>
+          <span class="home-status-badge ${badgeCls}"><span class="material-symbols-outlined" style="font-size:15px">${badgeIcon}</span>${badgeTxt}</span>
+        </div>
+        <div class="home-progress-row">
+          <span>Input Pekan M${mAktif}</span>
+          <strong>${jmlSudah}/${totalSiswa || jmlSudah} siswa (${pctPekan}%)</strong>
+        </div>
+        <div class="home-prog-bar"><div class="home-prog-fill" style="width:${pctPekan}%"></div></div>
+        ${missing.length ? `
+          <div class="home-missing-box">
+            <div style="font-size:.78rem;font-weight:700;color:#991b1b">Belum mengumpulkan (${missing.length} siswa):</div>
+            <div class="home-missing-chips">${missing.slice(0, 10).map(s => `<span class="home-missing-chip">${esc(s.Nama_Siswa)}</span>`).join('')}${missing.length > 10 ? `<span class="home-missing-chip">+${missing.length - 10} lainnya</span>` : ''}</div>
+            <button type="button" class="btn btn-primary" id="btnGoInputPekan" style="min-height:42px">
+              <span class="material-symbols-outlined">edit_square</span> Input Pekan M${mAktif} Sekarang
+            </button>
+          </div>
+        ` : `<div style="font-size:.8rem;color:#15803d;font-weight:600;padding-top:.2rem">Semua siswa sudah tercatat pada Pekan M${mAktif}.</div>`}
+      </div>`;
+
+    if (!rows.length) {
+      resultEl.innerHTML = statusCard + `<div class="empty"><span class="material-symbols-outlined">inbox</span><p>Belum ada catatan kebiasaan pada ${esc(bulanLabel)}.</p></div>`;
+      const goBtn = $('#btnGoInputPekan');
+      if (goBtn) goBtn.onclick = () => { const t = $('[data-tab="input"]'); if (t) t.click(); };
+      return;
+    }
+
     const perS = Stats.rekapPerSiswa(rows).sort((a, b) => b.rataKes - a.rataKes);
     const rataKelas = Stats.rataKelas(rows);
     const normKelas = Stats.normArr(rataKelas);
-    const rataKes = Stats.keseluruhan(normKelas);
-    const jumlahMinggu = new Set(rows.map(r => `${r.Tahun}|${r.Bulan}|${r.Minggu_Ke}`)).size;
-    let best = 0, worst = 0;
-    for (let i = 0; i < normKelas.length; i++) {
-      if (normKelas[i] > normKelas[best]) best = i;
-      if (normKelas[i] < normKelas[worst]) worst = i;
-    }
-    const kategoriRank = KATEGORI.map((k, i) => ({ label: k.label, val: rataKelas[k.key], max: k.max, norm: normKelas[i] }));
+    const kategoriRank = KATEGORI.map((k, i) => ({ label: k.label, val: rataKelas[k.key], max: k.max, norm: normKelas[i], pct: Math.round((normKelas[i] || 0) * 100) }));
     const top3 = kategoriRank.slice().sort((a, b) => b.norm - a.norm).slice(0, 3);
     const bot3 = kategoriRank.slice().sort((a, b) => a.norm - b.norm).slice(0, 3);
-    const periodeText = `${filter.bulanAwal} ${filter.tahunAwal}`;
-    const resultEl = $('#dkResult');
-    resultEl.innerHTML = `
+    const bestPct = top3[0] ? top3[0].pct : 0;
+
+    resultEl.innerHTML = statusCard + `
       <div class="stats-grid">
-        <div class="stat"><div class="num">${perS.length}</div><div class="lbl">Siswa</div></div>
+        <div class="stat"><div class="num">${jumlahMingguBulan}/4</div><div class="lbl">Pekan Terisi</div></div>
         <div class="stat pos"><div class="num">${Stats.poinTotal(rataKelas).persen}%</div><div class="lbl">${esc(Stats.status(Stats.poinTotal(rataKelas).persen / 100).txt)}</div></div>
-        <div class="stat"><div class="num sm" style="color:var(--positive)">${esc(KATEGORI[best].label)}</div><div class="lbl">Terbaik</div></div>
-        <div class="stat"><div class="num sm" style="color:var(--negative)">${esc(KATEGORI[worst].label)}</div><div class="lbl">Perlu Perhatian</div></div>
+        <div class="stat"><div class="num sm" style="color:var(--positive)">${esc(top3[0] ? top3[0].label : '-')}</div><div class="lbl">Terbaik (${bestPct}%)</div></div>
+        <div class="stat"><div class="num sm" style="color:var(--negative)">${esc(bot3[0] ? bot3[0].label : '-')}</div><div class="lbl">Perlu Perhatian</div></div>
       </div>
-      <div class="info-bar"><span class="material-symbols-outlined">info</span><span>${esc(periodeText)} · ${jumlahMinggu} minggu · ${perS.length} siswa</span></div>
-      <details class="collapse">
-        <summary><span class="material-symbols-outlined">bar_chart</span> Grafik Rata-rata (12 Kebiasaan)</summary>
-        <div class="collapse-body"><div style="position:relative;height:380px"><canvas id="dkChart"></canvas></div></div>
-      </details>
       <div class="card">
-        <h3><span class="material-symbols-outlined">thumb_up</span> Top 3 Terbaik</h3>
+        <h3><span class="material-symbols-outlined">thumb_up</span> Top 3 Terbaik (${esc(bulanLabel)})</h3>
         <table class="data" style="min-width:0;width:100%">
-          <tbody>${top3.map(r => `<tr><td class="sticky-l" style="position:static;box-shadow:none;background:transparent">${esc(r.label)}</td><td style="font-weight:700;color:var(--positive)">${r.val.toFixed(2)}</td></tr>`).join('')}</tbody>
+          <tbody>${top3.map(r => `<tr><td class="sticky-l" style="position:static;box-shadow:none;background:transparent">${esc(r.label)}</td><td style="font-weight:700;color:var(--positive);white-space:nowrap">${r.pct}%</td></tr>`).join('')}</tbody>
         </table>
       </div>
       <div class="card">
         <h3><span class="material-symbols-outlined">warning</span> Top 3 Perlu Perhatian</h3>
         <table class="data" style="min-width:0;width:100%">
-          <tbody>${bot3.map(r => `<tr><td class="sticky-l" style="position:static;box-shadow:none;background:transparent">${esc(r.label)}</td><td style="font-weight:700;color:var(--negative)">${r.val.toFixed(2)}</td></tr>`).join('')}</tbody>
+          <tbody>${bot3.map(r => `<tr><td class="sticky-l" style="position:static;box-shadow:none;background:transparent">${esc(r.label)}</td><td style="font-weight:700;color:var(--negative);white-space:nowrap">${r.pct}%</td></tr>`).join('')}</tbody>
         </table>
       </div>
       <details class="collapse">
-        <summary><span class="material-symbols-outlined">table_rows</span> Detail per Siswa (${perS.length})</summary>
-        <div class="collapse-body">
-          <div class="table-wrap" style="max-height:60vh">
-            <table class="data">
-              <thead><tr><th class="sticky-l" style="min-width:150px">Nama</th>${KATEGORI.map(k => `<th>${esc(k.label)}</th>`).join('')}<th>%</th><th>Predikat</th></tr></thead>
-              <tbody>${perS.map(s => `<tr>
-                <td class="sticky-l">${esc(s.nama)}</td>
-                ${KATEGORI.map(k => {
-                  const v = s.rata[k.key];
-                  const r = v / k.max;
-                  const cls = r >= THRESHOLD.BAIK ? 'skor-baik' : (r >= THRESHOLD.CUKUP ? 'skor-cukup' : 'skor-kurang');
-                  const d = k.max === 4 ? v.toFixed(2) : v.toFixed(1);
-                  return `<td class="${cls}">${d}</td>`;
-                }).join('')}
-                ${(() => { const pt = Stats.poinTotal(s.rata); const st = Stats.status(pt.persen / 100); return `<td style="font-weight:700;color:var(--primary)">${pt.persen}%</td><td><span class="badge badge-${st.cls}" style="font-size:.7rem;white-space:nowrap">${st.txt}</span></td>`; })()}
-              </tr>`).join('')}</tbody>
-            </table>
-          </div>
-        </div>
+        <summary><span class="material-symbols-outlined">bar_chart</span> Grafik Rata-rata (12 Kebiasaan)</summary>
+        <div class="collapse-body"><div style="position:relative;height:360px"><canvas id="dkChart"></canvas></div></div>
       </details>`;
-    await ensureChart();
-    this._charts.forEach(c => { try { c.destroy(); } catch {} });
-    this._charts = [];
-    const cv = $('#dkChart');
-    if (cv && typeof Chart !== 'undefined') {
-      this._charts.push(new Chart(cv, {
-        type: 'bar',
-        data: {
-          labels: KATEGORI.map(k => k.label),
-          datasets: [{ data: normKelas.map(v => Number(v.toFixed(2))), backgroundColor: normKelas.map(v => v >= 3.5 ? '#10B981' : (v >= 2.5 ? '#F59E0B' : '#F43F5E')), borderRadius: 6, maxBarThickness: 40 }]
-        },
-        options: {
-          indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            x: { beginAtZero: true, max: 4, ticks: { stepSize: 1, font: { size: 10 } }, grid: { color: '#e2e8f0' } },
-            y: { grid: { display: false }, ticks: { font: { size: 11, weight: '600' }, color: '#1e293b', autoSkip: false } }
-          }
-        }
-      }));
+
+    const goBtn = $('#btnGoInputPekan');
+    if (goBtn) goBtn.onclick = () => { const t = $('[data-tab="input"]'); if (t) t.click(); };
+
+    // Keep chart lazy-rendered inside collapsible summary
+    const detailsEl = resultEl.querySelector('details.collapse');
+    if (detailsEl && typeof Chart !== 'undefined') {
+      detailsEl.addEventListener('toggle', () => {
+        if (!detailsEl.open) return;
+        const cv = $('#dkChart');
+        if (!cv || cv.dataset.ready) return;
+        cv.dataset.ready = '1';
+        this._charts.forEach(c => { try { c.destroy(); } catch (_) {} });
+        this._charts = [new Chart(cv.getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels: KATEGORI.map(k => k.label),
+            datasets: [{ label: 'Capaian (%)', data: normKelas.map(v => Math.round(v * 100)), backgroundColor: '#166534', borderRadius: 6 }]
+          },
+          options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, max: 100 } } }
+        })];
+      });
     }
   }
 }
 
-/* ====================================================================
- *                          DASH SEKOLAH TAB
- * ==================================================================== */
 class DashSekolahTab extends BaseTab {
-  constructor(el, app) { super(el, app); this._charts = []; this._guard = new SeqGuard(); }
+  constructor(el, app) { super(el, app); this._charts = []; this._guard = new SeqGuard(); this._scope = 'all'; }
   render() {
     const defaultBulan = fmtBulan(todayM());
     this.el.innerHTML = `
-      <h2 class="section-title"><span class="material-symbols-outlined">domain</span> Dashboard Sekolah</h2>
+      <h2 class="section-title"><span class="material-symbols-outlined">domain</span> Statistik Sekolah &amp; Kelas</h2>
+      ${this.app.profile ? `
+        <div class="ds-scope-toggle">
+          <button type="button" class="ds-scope-btn${this._scope === 'all' ? ' active' : ''}" data-scope="all">Semua Kelas</button>
+          <button type="button" class="ds-scope-btn${this._scope === 'kelas' ? ' active' : ''}" data-scope="kelas">${esc(this.app.profile.kelas)}</button>
+        </div>` : ''}
       <div class="card" style="padding:.85rem">
         <div class="ds-filter-grid">
           <div class="form-group ds-f-tahun">
@@ -3306,6 +3351,11 @@ class DashSekolahTab extends BaseTab {
         </div>
       </div>
       <div id="dsResult"></div>`;
+    $$('.ds-scope-btn', this.el).forEach(b => b.onclick = () => {
+      this._scope = b.dataset.scope;
+      $$('.ds-scope-btn', this.el).forEach(x => x.classList.toggle('active', x === b));
+      this.guarded(() => this._load());
+    });
     $('#btnLoadDs').onclick = () => this.guarded(() => this._load());
     this.guarded(() => this._load());
   }
@@ -3314,6 +3364,7 @@ class DashSekolahTab extends BaseTab {
     if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>'; }
     const tahun = $('#dsTahun').value;
     const f = { tahunAwal: tahun, tahunAkhir: tahun, bulanAwal: $('#dsBulanAwal').value, bulanAkhir: $('#dsBulanAkhir').value };
+    if (this._scope === 'kelas' && this.app.profile && this.app.profile.kelas) f.kelas = this.app.profile.kelas;
     if (BULAN.indexOf(f.bulanAwal) > BULAN.indexOf(f.bulanAkhir)) {
       if (btn) { btn.disabled = false; btn.innerHTML = '<span class="material-symbols-outlined">search</span>'; }
       return toast('Bulan akhir harus setelah bulan awal.', 'error');
@@ -3372,7 +3423,7 @@ class DashSekolahTab extends BaseTab {
         <div class="stat"><div class="num sm" style="color:var(--positive)">${esc(best ? best.kelas : '-')}</div><div class="lbl">Terbaik</div></div>
         <div class="stat"><div class="num sm" style="color:var(--negative)">${esc(worst ? worst.kelas : '-')}</div><div class="lbl">Perhatian</div></div>
       </div>
-      <div class="info-bar"><span class="material-symbols-outlined">info</span><span>${esc(periodeText)} · ${totalMinggu} minggu · ${totalTerbiasa}/${totalSiswa} siswa Sudah Terbiasa (${pctTerbiasaSek}%)</span></div>
+      <div class="info-bar"><span class="material-symbols-outlined">info</span><span>${esc(periodeText)} · ${totalMinggu} minggu · ${terisi.length}/6 kelas mengisi · ${totalTerbiasa}/${totalSiswa} siswa Sudah Terbiasa (${pctTerbiasaSek}%)</span></div>
       <details class="collapse"><summary><span class="material-symbols-outlined">bar_chart</span> Rata-rata Antar Kelas</summary>
         <div class="collapse-body"><div style="position:relative;height:300px"><canvas id="dsChart1"></canvas></div></div>
       </details>
@@ -3449,30 +3500,36 @@ class CetakTab extends BaseTab {
           <button class="seg-btn${this.jenis === 'kelas' ? ' active' : ''}" data-jenis="kelas"><span class="material-symbols-outlined">groups</span><span>Kelas</span></button>
           <button class="seg-btn${this.jenis === 'sekolah' ? ' active' : ''}" data-jenis="sekolah"><span class="material-symbols-outlined">apartment</span><span>Sekolah</span></button>
         </div>
-        ${profile ? `<div class="info-bar" id="infoKelas" style="margin-bottom:.6rem"><span class="material-symbols-outlined">school</span><span>${esc(profile.kelas)}</span></div>` :
-        `<button class="btn btn-ghost" id="btnPickKelas" style="margin-bottom:.6rem"><span class="material-symbols-outlined">school</span> Pilih Kelas Dulu</button>`}
-        <label class="card-label">Periode</label>
-        <div class="preset-grid" id="presetGrid">
-          <button class="preset-btn${this.preset === 'bulan' ? ' active' : ''}" data-preset="bulan"><span class="material-symbols-outlined">calendar_today</span>Bln Ini</button>
+        ${profile ? '' : `<button class="btn btn-ghost" id="btnPickKelas" style="margin-bottom:.6rem"><span class="material-symbols-outlined">school</span> Pilih Kelas Dulu</button>`}
+        <div class="periode-head-row">
+          <label class="card-label" style="margin:0">Periode</label>
+          <span class="periode-head-pill" id="presetInfoText"></span>
+        </div>
+        <div class="preset-grid-compact" id="presetGrid">
+          <button class="preset-btn${this.preset === 'bulan' ? ' active' : ''}" data-preset="bulan">Bln Ini</button>
           <button class="preset-btn${this.preset === 'sem1' ? ' active' : ''}" data-preset="sem1">Sem 1</button>
           <button class="preset-btn${this.preset === 'sem2' ? ' active' : ''}" data-preset="sem2">Sem 2</button>
           <button class="preset-btn${this.preset === 'tahun' ? ' active' : ''}" data-preset="tahun">1 Tahun</button>
-          <button class="preset-btn${this.preset === 'custom' ? ' active' : ''}" data-preset="custom"><span class="material-symbols-outlined">tune</span>Custom</button>
-        </div>
-        <div class="preset-info" id="presetInfo">
-          <span class="material-symbols-outlined">event</span>
-          <span id="presetInfoText"></span>
+          <button class="preset-btn${this.preset === 'custom' ? ' active' : ''}" data-preset="custom"><span class="material-symbols-outlined" style="font-size:15px">tune</span> Custom</button>
         </div>
         <div id="customPeriode"></div>
         <div id="grpRapor" style="margin-top:.2rem">
           <div class="form-group" style="margin-bottom:.5rem">
             <label>Siswa</label>
-            <select id="cSiswa" class="form-select"><option value="">-- Pilih Siswa --</option></select>
+            <select id="cSiswa" class="form-select"><option value="">Pilih siswa</option></select>
           </div>
           <label style="display:flex;align-items:center;gap:.5rem;font-size:.82rem;cursor:pointer;padding:.5rem .1rem;font-weight:600;color:var(--text)">
             <input type="checkbox" id="cBatch" style="width:18px;height:18px;accent-color:var(--primary);flex-shrink:0">
             <span>Cetak semua siswa (batch, 1 PDF)</span>
           </label>
+        </div>
+        <div class="form-group" style="margin:.6rem 0 .2rem">
+          <label>Tanggal TTD (Cetak)</label>
+          <div style="display:grid;grid-template-columns:68px 1fr 82px;gap:.4rem">
+            <select id="cTglD" class="form-select">${Array.from({length:31},(_,i)=>i+1).map(d=>`<option value="${d}"${d===new Date().getDate()?' selected':''}>${d}</option>`).join('')}</select>
+            <select id="cTglM" class="form-select">${BULAN.map((b,i)=>`<option value="${i}"${i===todayM()?' selected':''}>${esc(b)}</option>`).join('')}</select>
+            <select id="cTglY" class="form-select">${[todayY()-1,todayY(),todayY()+1].map(y=>`<option value="${y}"${y===todayY()?' selected':''}>${y}</option>`).join('')}</select>
+          </div>
         </div>
         <button id="btnPreview" class="btn btn-primary" style="margin-top:.7rem">
           <span class="material-symbols-outlined">visibility</span> Tampilkan Preview
@@ -3494,6 +3551,12 @@ class CetakTab extends BaseTab {
     this._bind();
   }
   _bind() {
+    const syncTgl = () => {
+      const d = $('#cTglD')?.value, m = $('#cTglM')?.value, y = $('#cTglY')?.value;
+      if (d && m !== undefined && y) PrintEngine._customTgl = `${d} ${fmtBulan(parseInt(m,10))} ${y}`;
+    };
+    ['#cTglD','#cTglM','#cTglY'].forEach(sel => { const el = $(sel); if (el) el.addEventListener('change', syncTgl); });
+    syncTgl();
     const pickBtn = $('#btnPickKelas');
     if (pickBtn) pickBtn.onclick = () => this.app.showProfileModal(true);
     $$('.seg-btn', this.el).forEach(btn => {
@@ -3601,7 +3664,7 @@ class CetakTab extends BaseTab {
     const sel = $('#cSiswa');
     if (!sel) return;
     const cur = sel.value;
-    sel.innerHTML = '<option value="">-- Pilih Siswa --</option>' + siswa.map(s => `<option value="${escAttr(s.NIS)}"${String(s.NIS) === String(cur) ? ' selected' : ''}>${esc(s.Nama_Siswa)}</option>`).join('');
+    sel.innerHTML = '<option value="">Pilih siswa</option>' + siswa.map(s => `<option value="${escAttr(s.NIS)}"${String(s.NIS) === String(cur) ? ' selected' : ''}>${esc(s.Nama_Siswa)}</option>`).join('');
     if (sel._csSync) sel._csSync();
   }
   async _preview() {
@@ -3755,85 +3818,6 @@ window.addEventListener('orientationchange', () => {
 })();
 </script>
 <script>
-
-/* ==================== CUSTOM SELECT PICKER (7KAIH v2.19 — Self-Contained) ==================== */
-const KaihSelect = (() => {
-  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const getLabel = sel => {
-    if (!sel) return 'Pilih...';
-    const o = sel.options[sel.selectedIndex];
-    return o ? o.textContent.trim() : 'Pilih...';
-  };
-  const getTitle = sel => {
-    if (sel.getAttribute('aria-label')) return sel.getAttribute('aria-label');
-    const lbl = sel.closest('.form-group')?.querySelector('label');
-    if (lbl && lbl.textContent.trim()) return lbl.textContent.trim();
-    return 'Pilih Opsi';
-  };
-  const syncBtn = (sel, btn) => {
-    const lbl = btn.querySelector('.ks-lbl');
-    if (lbl) lbl.textContent = getLabel(sel);
-  };
-  const open = (sel, btn) => {
-    const old = document.getElementById('kaihSelOverlay');
-    if (old) old.remove();
-    const bd = document.createElement('div');
-    bd.id = 'kaihSelOverlay';
-    bd.className = 'ks-bd';
-    const opts = Array.from(sel.options).map((o, i) => `
-      <button type="button" class="ks-opt${i === sel.selectedIndex ? ' sel' : ''}" data-idx="${i}">
-        <span>${esc(o.textContent.trim())}</span>
-        ${i === sel.selectedIndex ? '<span class="material-symbols-outlined">check_circle</span>' : ''}
-      </button>`).join('');
-    bd.innerHTML = `
-      <div class="ks-sheet" role="dialog" aria-modal="true">
-        <div class="ks-hdr">
-          <strong>${esc(getTitle(sel))}</strong>
-          <button type="button" class="ks-close" aria-label="Tutup"><span class="material-symbols-outlined" style="font-size:18px">close</span></button>
-        </div>
-        <div class="ks-opts">${opts}</div>
-      </div>`;
-    bd.addEventListener('click', e => { if (e.target === bd) bd.remove(); });
-    bd.querySelector('.ks-close').onclick = () => bd.remove();
-    bd.querySelectorAll('.ks-opt').forEach(b => {
-      b.onclick = () => {
-        const idx = Number(b.dataset.idx);
-        if (sel.selectedIndex !== idx) {
-          sel.selectedIndex = idx;
-          sel.dispatchEvent(new Event('change', { bubbles: true }));
-        }
-        syncBtn(sel, btn);
-        bd.remove();
-      };
-    });
-    document.body.appendChild(bd);
-    const active = bd.querySelector('.ks-opt.sel');
-    if (active) setTimeout(() => active.scrollIntoView({ block: 'center' }), 20);
-  };
-  const enhance = (scope = document) => {
-    if (!scope || !scope.querySelectorAll) return;
-    scope.querySelectorAll('select').forEach(sel => {
-      if (sel.dataset.ksEnh || !sel.parentNode) return;
-      sel.dataset.ksEnh = '1';
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'ks-trigger';
-      btn.innerHTML = `<span class="ks-lbl">${esc(getLabel(sel))}</span><span class="material-symbols-outlined">expand_more</span>`;
-      btn.onclick = () => open(sel, btn);
-      sel.parentNode.insertBefore(btn, sel.nextSibling);
-      sel.classList.add('ks-hidden-sel');
-      sel.addEventListener('change', () => syncBtn(sel, btn));
-      new MutationObserver(() => syncBtn(sel, btn)).observe(sel, { childList: true, subtree: true });
-    });
-  };
-  const start = () => {
-    enhance(document);
-    if (document.body) new MutationObserver(() => enhance(document)).observe(document.body, { childList: true, subtree: true });
-  };
-  if (document.body) start();
-  else document.addEventListener('DOMContentLoaded', start);
-  return { enhance };
-})();
 
 </script>
 </body>
