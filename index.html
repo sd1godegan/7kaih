@@ -864,7 +864,7 @@ img,canvas{max-width:100%}
   .form-select,.admin-input{min-height:42px;font-size:.86rem}
 }
 
-/* === 7KAIH v2.29 Polish === */
+/* === 7KAIH v2.31 Polish === */
 .home-status-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:.95rem;margin-bottom:.85rem;box-shadow:var(--shadow-sm)}
 .home-status-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.55rem}
 .home-status-badge{display:inline-flex!important;flex-direction:row!important;align-items:center!important;gap:.3rem;font-size:.74rem;font-weight:700;padding:.28rem .68rem;border-radius:999px;white-space:nowrap;flex-shrink:0;line-height:1.1}
@@ -890,6 +890,7 @@ img,canvas{max-width:100%}
 .home-week-status.due{background:#fee2e2;color:#b91c1c}
 .home-week-status.later{background:#f1f5f9;color:#64748b}
 .home-week-chev{font-size:18px!important;color:#94a3b8}
+.ttd-date-grid .cs-trigger{padding-left:.65rem!important;padding-right:.45rem!important;gap:.2rem!important}
 .chip-pekan-tgl{font-size:.58rem;font-weight:600;opacity:.8;white-space:nowrap;line-height:1.1}
 .chip-pekan-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:.4rem}
 .home-status-badge.ok{background:#dcfce7;color:#15803d}
@@ -929,7 +930,7 @@ img,canvas{max-width:100%}
 /* ====================================================================
  *                              CONFIG
  * ==================================================================== */
-const APP_VER = 'v2.29';
+const APP_VER = 'v2.31';
 
 function openAboutModalKaih() {
   const old = document.getElementById('sdgAboutOverlay');
@@ -2287,7 +2288,7 @@ class App {
         b.innerHTML = '<span class="spinner"></span>';
         rkCopyBtn.style.display = 'none';
         try {
-          const r = await this._adminPost('admin_rekap_pemantauan', { tahun, bulanAwal, bulanAkhir, threshold: 2.29 });
+          const r = await this._adminPost('admin_rekap_pemantauan', { tahun, bulanAwal, bulanAkhir, threshold: 2.31 });
           if (!r.ok) return toast(r.error || 'Gagal memuat rekap.', 'error');
           _lastRk = r;
           const cols = [
@@ -3538,7 +3539,9 @@ class DashSekolahTab extends BaseTab {
     }
   }
   async _render(rows, filter) {
-
+    const periodeText = filter.bulanAwal === filter.bulanAkhir ? `${filter.bulanAwal} ${filter.tahunAwal}` : `${filter.bulanAwal} – ${filter.bulanAkhir} ${filter.tahunAwal}`;
+    const resultEl = $('#dsResult');
+    if (!resultEl) return;
     if (this._scope === 'kelas') {
       const kls = this.app.profile?.kelas || 'Kelas';
       const perS = Stats.rekapPerSiswa(rows).sort((a, b) => b.rataKes - a.rataKes);
@@ -3628,8 +3631,7 @@ class DashSekolahTab extends BaseTab {
     const totalTerbiasa = rekap.reduce((s, r) => s + (r.jmlTerbiasa || 0), 0);
     const pctTerbiasaSek = totalSiswa ? Math.round((totalTerbiasa / totalSiswa) * 100) : 0;
     const totalMinggu = new Set(rows.map(r => `${r.Tahun}|${r.Bulan}|${r.Minggu_Ke}`)).size;
-    const periodeText = filter.bulanAwal === filter.bulanAkhir ? `${filter.bulanAwal} ${filter.tahunAwal}` : `${filter.bulanAwal} – ${filter.bulanAkhir} ${filter.tahunAwal}`;
-    const resultEl = $('#dsResult');
+
     resultEl.innerHTML = `
       <div class="stats-grid">
         <div class="stat"><div class="num">${terisi.length}/6</div><div class="lbl">Kelas</div></div>
@@ -3739,7 +3741,7 @@ class CetakTab extends BaseTab {
         </div>
         <div class="form-group" style="margin:.6rem 0 .2rem">
           <label>Tanggal TTD (Cetak)</label>
-          <div style="display:grid;grid-template-columns:68px 1fr 82px;gap:.4rem">
+          <div class="ttd-date-grid" style="display:grid;grid-template-columns:minmax(78px,.8fr) minmax(128px,1.4fr) minmax(98px,1fr);gap:.45rem">
             <select id="cTglD" class="form-select">${Array.from({length:31},(_,i)=>i+1).map(d=>`<option value="${d}"${d===new Date().getDate()?' selected':''}>${d}</option>`).join('')}</select>
             <select id="cTglM" class="form-select">${BULAN.map((b,i)=>`<option value="${i}"${i===todayM()?' selected':''}>${esc(b)}</option>`).join('')}</select>
             <select id="cTglY" class="form-select">${[todayY()-1,todayY(),todayY()+1].map(y=>`<option value="${y}"${y===todayY()?' selected':''}>${y}</option>`).join('')}</select>
