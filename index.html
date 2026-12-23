@@ -27,16 +27,14 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
 <noscript>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" />
-</noscript>
+  </noscript>
 
 <style>
 /* ====================================================================
  * DESIGN TOKENS
  * ==================================================================== */
 :root{
-  --primary:#166534; --primary-d:#14532d; --primary-l:#DCFCE7; --accent:#f2b84b;
+  --primary:#166534; --primary-d:#14532d; --primary-l:#DCFCE7; --accent:#eab308;
   --positive:#10B981; --positive-d:#059669; --positive-l:#D1FAE5;
   --negative:#F43F5E; --negative-d:#BE123C; --negative-l:#FFE4E6;
   --warning:#D97706; --warning-l:#FEF3C7;
@@ -605,7 +603,7 @@ input:-webkit-autofill:focus {
 .lg-brand-sub{font-size:.82rem;opacity:.9;margin:4px 0 0;color:#DCFCE7}
 .lg-feats{display:none;width:100%;margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.18);flex-direction:column;gap:12px;text-align:left}
 .lg-feat{display:flex;align-items:center;gap:10px;font-size:.82rem;line-height:1.35;color:#F0FDF4}
-.lg-feat .material-symbols-outlined{width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.14);color:#f2b84b;display:inline-flex;align-items:center;justify-content:center;font-size:18px;flex:0 0 auto}
+.lg-feat .material-symbols-outlined{width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.14);color:#eab308;display:inline-flex;align-items:center;justify-content:center;font-size:18px;flex:0 0 auto}
 .lg-form-pane{padding:28px 24px;display:flex;flex-direction:column;justify-content:center;gap:12px;background:var(--surface)}
 .lg-head-title{font-size:1.25rem;font-weight:800;color:var(--text);margin:0;letter-spacing:-.015em}
 .lg-head-sub{font-size:.86rem;color:var(--muted);margin:-4px 0 6px;line-height:1.4}
@@ -631,8 +629,8 @@ input:-webkit-autofill:focus {
   .bottom-nav::before{color:rgba(220,252,231,.72)!important;letter-spacing:.12em!important;margin-bottom:.45rem!important}
   .nav-item{color:rgba(255,255,255,.82)!important;border-radius:12px!important;position:relative;transition:background .15s,color .15s!important}
   .nav-item:hover{background:rgba(255,255,255,.1)!important;color:#fff!important}
-  .nav-item.active{background:rgba(255,255,255,.18)!important;color:#fff!important;font-weight:700!important;box-shadow:inset 3px 0 0 #f2b84b}
-  .nav-item.active .material-symbols-outlined{color:#f2b84b!important}
+  .nav-item.active{background:rgba(255,255,255,.18)!important;color:#fff!important;font-weight:700!important;box-shadow:inset 3px 0 0 #eab308}
+  .nav-item.active .material-symbols-outlined{color:#eab308!important}
 
   /* Clean white header */
   .app-header{background:#fff!important;border-bottom:1px solid #E2E8F0!important;box-shadow:0 1px 3px rgba(15,23,42,.04)!important}
@@ -723,7 +721,7 @@ input:-webkit-autofill:focus {
 .admin-modal.show{opacity:1;pointer-events:auto}
 .admin-topbar{position:sticky;top:0;z-index:5;background:linear-gradient(135deg,#14532d,#166534);color:#fff;padding:.85rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem;box-shadow:0 4px 16px -6px rgba(15,23,42,.28)}
 .admin-topbar .brand{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1rem;letter-spacing:-.01em}
-.admin-topbar .brand .material-symbols-outlined{color:#f2b84b;font-size:24px}
+.admin-topbar .brand .material-symbols-outlined{color:#eab308;font-size:24px}
 .admin-topbar .brand small{display:block;font-size:.7rem;font-weight:600;color:#DCFCE7;opacity:.92}
 .admin-back{display:inline-flex;align-items:center;gap:.35rem;padding:.45rem .8rem;border-radius:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:.8rem;font-weight:700;cursor:pointer;transition:var(--t);white-space:nowrap}
 .admin-back:hover{background:rgba(255,255,255,.24)}
@@ -864,7 +862,7 @@ img,canvas{max-width:100%}
   .form-select,.admin-input{min-height:42px;font-size:.86rem}
 }
 
-/* === 7KAIH v2.31 Polish === */
+/* === 7KAIH v2.33 Polish === */
 .home-status-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:.95rem;margin-bottom:.85rem;box-shadow:var(--shadow-sm)}
 .home-status-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.55rem}
 .home-status-badge{display:inline-flex!important;flex-direction:row!important;align-items:center!important;gap:.3rem;font-size:.74rem;font-weight:700;padding:.28rem .68rem;border-radius:999px;white-space:nowrap;flex-shrink:0;line-height:1.1}
@@ -915,6 +913,31 @@ img,canvas{max-width:100%}
 .periode-head-row{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.4rem}
 .periode-head-pill{font-size:.73rem;font-weight:700;color:#166534;background:#dcfce7;padding:.2rem .55rem;border-radius:999px;white-space:nowrap}
 #btnSubmitBatch{margin-bottom:1.1rem}
+
+/* Mobile bottom-nav viewport anchor fix (v2.33) */
+@media(max-width:899px){
+  .bottom-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;z-index:90!important;display:flex!important;visibility:visible!important;opacity:1!important;background:var(--surface,#ffffff)!important;padding-bottom:calc(.45rem + env(safe-area-inset-bottom,0px))!important}
+  .main{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
+}
+@media print{
+  .bottom-nav{display:none!important;position:static!important}
+}
+
+/* ========== TAHAP 2: UNIFIED DESIGN TOKENS & MODERN POLISH (v2.33 / SIS v7.14) ========== */
+:root{
+  --gd-gold:#eab308;
+  --radius-card:18px;
+  --radius-ctrl:12px;
+  --radius-pill:999px;
+  --shadow-card-clean:0 1px 2px rgba(15,23,42,.04),0 6px 18px -10px rgba(15,23,42,.08);
+}
+.card,.stat,.home-status-card,.admin-sec,details.collapse,details.legend{
+  border-radius:var(--radius-card)!important;
+  box-shadow:var(--shadow-card-clean)!important;
+}
+.btn,.btn-modern,.btn-primary,.btn-ghost,.form-select,.admin-input,.gd-back-sis{
+  border-radius:var(--radius-ctrl)!important;
+}
 </style>
 </head>
 <body>
@@ -930,7 +953,7 @@ img,canvas{max-width:100%}
 /* ====================================================================
  *                              CONFIG
  * ==================================================================== */
-const APP_VER = 'v2.31';
+const APP_VER = 'v2.33';
 
 function openAboutModalKaih() {
   const old = document.getElementById('sdgAboutOverlay');
@@ -1894,7 +1917,7 @@ const PrintEngine = {
     });
     const terisi = rekap.filter(r => r.rataKes !== null);
     const best = terisi.length ? terisi.reduce((a, b) => b.rataKes > a.rataKes ? b : a) : null;
-    const worst = terisi.length ? terisi.reduce((a, b) => b.rataKes < a.rataKes ? b : a) : null;
+    const worst = terisi.length >= 2 ? terisi.reduce((a, b) => b.rataKes < a.rataKes ? b : a) : null;
     const totalSiswa = rekap.reduce((s, r) => s + (r.jumlah || 0), 0);
     const totalTerbiasa = rekap.reduce((s, r) => s + (r.jmlTerbiasa || 0), 0);
     const pctTerbiasaSek = totalSiswa ? Math.round((totalTerbiasa / totalSiswa) * 100) : 0;
@@ -3344,7 +3367,7 @@ class DashKelasTab extends BaseTab {
         cls = 'warn'; badge = totalSiswa ? `${jmlM}/${totalSiswa} · Kurang ${kurangM}` : `${jmlM} terisi`;
       }
       const isCurr = m === mAktif;
-      const note = isCurr ? 'Pekan lalu' : (totalSiswa > 0 && jmlM >= totalSiswa ? `${jmlM}/${totalSiswa} siswa` : (jmlM > 0 && totalSiswa ? `${totalSiswa - jmlM} belum mengumpulkan` : (isPast ? 'Belum ada input' : 'Belum berjalan')));
+      const note = isCurr ? 'Pekan lalu' : (totalSiswa > 0 && jmlM >= totalSiswa ? `${jmlM}/${totalSiswa} siswa` : (jmlM > 0 ? (totalSiswa ? `${totalSiswa - jmlM} belum mengumpulkan` : `${jmlM} siswa sudah terisi`) : (isPast ? 'Belum ada input' : 'Belum berjalan')));
       return `<button type="button" class="home-week-row${isCurr ? ' is-current' : ''}" data-go-minggu="${m}">
         <span class="home-week-m ${cls}">M${m}</span>
         <span class="home-week-info">
@@ -3403,7 +3426,7 @@ class DashKelasTab extends BaseTab {
     resultEl.innerHTML = statusCard + `
       <div class="stats-grid">
         <div class="stat"><div class="num">${jumlahMingguBulan}/${totalPekanBulan}</div><div class="lbl">Pekan Terisi</div></div>
-        <div class="stat pos"><div class="num">${Stats.poinTotal(rataKelas).persen}%</div><div class="lbl">${esc(Stats.status(Stats.poinTotal(rataKelas).persen / 100).txt)}</div></div>
+        <div class="stat ${(() => { const p = Stats.poinTotal(rataKelas).persen; return p >= 70 ? 'pos' : (p >= 50 ? 'warn' : (p > 0 ? 'neg' : '')); })()}"><div class="num">${Stats.poinTotal(rataKelas).persen}%</div><div class="lbl">${esc(Stats.status(Stats.poinTotal(rataKelas).persen / 100).txt)}</div></div>
         <div class="stat"><div class="num sm" style="color:var(--positive)">${esc(top3[0] ? top3[0].label : '-')}</div><div class="lbl">Terbaik (${bestPct}%)</div></div>
         <div class="stat"><div class="num sm" style="color:var(--negative)">${esc(bot3[0] ? bot3[0].label : '-')}</div><div class="lbl">Perlu Perhatian</div></div>
       </div>
@@ -3635,7 +3658,7 @@ class DashSekolahTab extends BaseTab {
     resultEl.innerHTML = `
       <div class="stats-grid">
         <div class="stat"><div class="num">${terisi.length}/6</div><div class="lbl">Kelas</div></div>
-        <div class="stat pos"><div class="num">${pctTerbiasaSek}%</div><div class="lbl">Sudah Terbiasa</div></div>
+        <div class="stat ${totalSiswa === 0 ? '' : (pctTerbiasaSek >= 70 ? 'pos' : (pctTerbiasaSek >= 50 ? 'warn' : 'neg'))}"><div class="num">${pctTerbiasaSek}%</div><div class="lbl">Sudah Terbiasa</div></div>
         <div class="stat"><div class="num sm" style="color:var(--positive)">${esc(best ? best.kelas : '-')}</div><div class="lbl">Terbaik</div></div>
         <div class="stat"><div class="num sm" style="color:var(--negative)">${esc(worst ? worst.kelas : '-')}</div><div class="lbl">Perhatian</div></div>
       </div>
