@@ -144,7 +144,7 @@ input,select,textarea{font-family:inherit;font-size:16px}
 @media(max-width:400px){.app-header .hdr-brand h1{font-size:.88rem}.hdr-kelas-badge{font-size:.66rem;padding:.25rem .5rem}}
 
 /* ========== MAIN + NAV ========== */
-.main{flex:1;overflow-y:auto;padding:.9rem;padding-bottom:calc(88px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.main{flex:1;overflow-y:auto;padding:.9rem;padding-bottom:calc(116px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
 .tab-pane{display:none;animation:none}
 .tab-pane.active{display:block}
 .bottom-nav{background:var(--surface);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:.45rem 0;padding-bottom:calc(.45rem + env(safe-area-inset-bottom));flex-shrink:0;z-index:10;box-shadow:0 -4px 6px -1px rgba(0,0,0,.03)}
@@ -862,7 +862,7 @@ img,canvas{max-width:100%}
   .form-select,.admin-input{min-height:42px;font-size:.86rem}
 }
 
-/* === 7KAIH v2.35 Polish === */
+/* === 7KAIH v2.36 Polish === */
 .home-status-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:.95rem;margin-bottom:.85rem;box-shadow:var(--shadow-sm)}
 .home-status-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.55rem}
 .home-status-badge{display:inline-flex!important;flex-direction:row!important;align-items:center!important;gap:.3rem;font-size:.74rem;font-weight:700;padding:.28rem .68rem;border-radius:999px;white-space:nowrap;flex-shrink:0;line-height:1.1}
@@ -914,16 +914,17 @@ img,canvas{max-width:100%}
 .periode-head-pill{font-size:.73rem;font-weight:700;color:#166534;background:#dcfce7;padding:.2rem .55rem;border-radius:999px;white-space:nowrap}
 #btnSubmitBatch{margin-bottom:1.1rem}
 
-/* Mobile bottom-nav viewport anchor fix (v2.35) */
+/* Mobile bottom-nav viewport anchor fix (v2.36) */
 @media(max-width:899px){
   .bottom-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;z-index:90!important;display:flex!important;visibility:visible!important;opacity:1!important;background:var(--surface,#ffffff)!important;padding-bottom:calc(.45rem + env(safe-area-inset-bottom,0px))!important}
-  .main{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
+  .main{padding-bottom:calc(116px + env(safe-area-inset-bottom,0px))!important;scroll-padding-bottom:116px!important}
+  .tab-pane.active{padding-bottom:1.25rem!important}
 }
 @media print{
   .bottom-nav{display:none!important;position:static!important}
 }
 
-/* ========== TAHAP 2: UNIFIED DESIGN TOKENS & MODERN POLISH (v2.35 / SIS v7.14) ========== */
+/* ========== TAHAP 2: UNIFIED DESIGN TOKENS & MODERN POLISH (v2.36 / SIS v7.14) ========== */
 :root{
   --gd-gold:#eab308;
   --radius-card:18px;
@@ -965,7 +966,7 @@ img,canvas{max-width:100%}
 /* ====================================================================
  *                              CONFIG
  * ==================================================================== */
-const APP_VER = 'v2.35';
+const APP_VER = 'v2.36';
 
 function openAboutModalKaih() {
   const old = document.getElementById('sdgAboutOverlay');
